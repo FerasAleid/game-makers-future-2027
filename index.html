@@ -1,1 +1,148 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a1b">
+<title>GAME MAKERS - 2027</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+padding:25px 18px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Tahoma,Arial,sans-serif;
+color:#f5f4ed;
+background:radial-gradient(circle at top,#19443b,#080d0e 75%);
+}
+.container{width:100%;max-width:480px;text-align:center}
+.logo{
+width:95px;height:95px;margin:0 auto 20px;
+border:2px solid #d8b45b;border-radius:25px;
+display:grid;place-items:center;
+font-size:38px;font-weight:bold;color:#d8b45b;
+background:#142522;
+}
+.brand{color:#d8b45b;letter-spacing:4px;font-weight:bold}
+h1{font-size:34px;margin:18px 0}
+h1 span{color:#d8b45b}
+.subtitle{color:#b6c1bc;line-height:2;margin-bottom:25px}
+.card{
+background:linear-gradient(145deg,#1b2b28,#111817);
+border:1px solid #806c3b;border-radius:22px;
+padding:27px 20px;
+box-shadow:0 15px 40px #0008;
+}
+.label{color:#d8b45b;margin-bottom:18px}
+#message{font-size:23px;line-height:1.9;min-height:135px;display:grid;place-items:center}
+button{
+width:100%;padding:16px;margin-top:13px;
+border:0;border-radius:13px;font-size:17px;
+font-weight:bold;cursor:pointer;
+}
+.share{background:#d8b45b;color:#151a16}
+.copy{background:#293c37;color:white;border:1px solid #53675e}
+.note{font-size:12px;color:#aab5b1;line-height:2;margin-top:22px}
+footer{font-size:12px;color:#82918b;margin-top:25px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="logo">GM</div>
+<div class="brand">GAME MAKERS</div>
+
+<h1>أهلاً بك في <span>2027</span></h1>
+
+<p class="subtitle">
+عام جديد، فرص جديدة، وأهداف أكبر.<br>
+رسالتك اليومية من عائلة GAME MAKERS.
+</p>
+
+<div class="card">
+<div class="label">✦ رسالتك الخاصة ✦</div>
+<div id="message">جاري تجهيز رسالتك...</div>
+
+<button class="share" onclick="shareMessage()">
+شارك رسالتك مع أصدقائك
+</button>
+
+<button class="copy" onclick="copyMessage()">
+نسخ الرسالة
+</button>
+</div>
+
+<p class="note">
+التداول يحتاج إلى العلم والصبر وإدارة المخاطر.
+لا توجد أرباح مضمونة، والانضباط أساس النجاح.
+</p>
+
+<footer>
+GAME MAKERS · WELCOME 2027
+</footer>
+
+</div>
+
+<script>
+const messages = [
+"لا تبحث عن صفقة كل يوم؛ ابحث عن القرار الصحيح.",
+"رأس مالك أمانة، حافظ عليه بإدارة المخاطر.",
+"المتداول الناجح لا يطارد السوق، بل ينتظر فرصته.",
+"الانضباط أهم من الحظ، والخطة أهم من العاطفة.",
+"لا تجعل خسارة واحدة تنسيك هدفك الكبير.",
+"السوق مليء بالفرص، فلا تستعجل الدخول.",
+"تعلم من أخطائك، ولا تدفع ثمن الخطأ مرتين.",
+"النجاح في التداول يبدأ بالتحكم بنفسك.",
+"إذا فاتتك صفقة، لا تقلق؛ هناك فرص أخرى.",
+"لا تدخل السوق للانتقام من خسارتك!",
+"اجعل طموحك كبيراً ومخاطرتك محسوبة.",
+"ابتسم، حتى الشمعة الحمراء لها نهاية!",
+"ليس المطلوب أن تربح دائماً، بل أن تدير خسائرك بذكاء.",
+"خطوة صغيرة كل يوم تصنع فرقاً كبيراً.",
+"في GAME MAKERS نتعلم، نتطور، ونصنع الفرص."
+];
+
+const storageKey = "game-makers-2027-message";
+let saved = localStorage.getItem(storageKey);
+
+if(saved === null){
+saved = Math.floor(Math.random()*messages.length);
+localStorage.setItem(storageKey,saved);
+}
+
+const myMessage = messages[Number(saved)] || messages[0];
+document.getElementById("message").textContent = myMessage;
+
+async function copyMessage(){
+try{
+await navigator.clipboard.writeText(myMessage + "\n\nGAME MAKERS 2027");
+alert("تم نسخ رسالتك بنجاح!");
+}catch(e){
+alert(myMessage);
+}
+}
+
+async function shareMessage(){
+const text = myMessage + "\n\nGAME MAKERS 2027";
+if(navigator.share){
+try{
+await navigator.share({
+title:"GAME MAKERS 2027",
+text:text,
+url:location.href
+});
+}catch(e){}
+}else{
+copyMessage();
+}
+}
+</script>
+</body>
+</html>
+
