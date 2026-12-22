@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,467 +5,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d0c">
 <title>GAME MAKERS 2027</title>
-
 <style>
 *{box-sizing:border-box}
-
-:root{
-  --gold:#e5bd68;
-  --green:#19b889;
-  --dark:#080d0c;
-}
-
-body{
-  margin:0;
-  min-height:100vh;
-  padding:35px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow-x:hidden;
-  font-family:Tahoma,Arial,sans-serif;
-  color:#fff;
-  background:
-    radial-gradient(ellipse at 50% 30%,#174b3c 0%,transparent 42%),
-    radial-gradient(ellipse at 50% 100%,#102b24 0%,transparent 45%),
-    #080d0c;
-}
-
-.container{
-  width:100%;
-  max-width:490px;
-  text-align:center;
-  position:relative;
-}
-
-.brand{
-  color:var(--gold);
-  font-size:13px;
-  letter-spacing:6px;
-  font-weight:bold;
-}
-
-h1{
-  font-size:37px;
-  margin:14px 0 8px;
-  letter-spacing:1px;
-  text-shadow:0 3px 25px #d8b45b33;
-}
-
-h1 span{color:var(--gold)}
-
-.subtitle{
-  color:#b5c5bd;
-  line-height:2;
-  font-size:14px;
-}
-
-/* منطقة الشموع */
-
-.scene{
-  position:relative;
-  height:285px;
-  margin:15px auto 10px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  perspective:900px;
-  overflow:hidden;
-}
-
-.scene::before{
-  content:"";
-  position:absolute;
-  width:270px;
-  height:180px;
-  border-radius:50%;
-  background:#16a878;
-  filter:blur(75px);
-  opacity:.22;
-}
-
-.scene::after{
-  content:"";
-  position:absolute;
-  bottom:32px;
-  width:300px;
-  height:35px;
-  border-radius:50%;
-  background:#16c58b;
-  filter:blur(28px);
-  opacity:.2;
-}
-
-.candles{
-  height:220px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:17px;
-  transform:rotateX(8deg);
-  position:relative;
-  z-index:2;
-}
-
-.candle{
-  position:relative;
-  width:28px;
-  border-radius:4px;
-  animation:float 3s ease-in-out infinite;
-  transform-style:preserve-3d;
-}
-
-.candle::before{
-  content:"";
-  position:absolute;
-  top:-30px;
-  left:50%;
-  transform:translateX(-50%);
-  width:2px;
-  height:calc(100% + 60px);
-  background:linear-gradient(to bottom,transparent,currentColor 18%,currentColor 85%,transparent);
-  opacity:.9;
-}
-
-.candle.green{
-  background:linear-gradient(90deg,#08734e,#27e0a1 48%,#08734e);
-  box-shadow:0 0 17px #12c98a55, inset -5px 0 7px #004a35;
-  color:#27dca0;
-}
-
-.candle.gold{
-  background:linear-gradient(90deg,#99702d,#f9d783 48%,#99702d);
-  box-shadow:0 0 17px #e5bd6855,inset -5px 0 7px #76521c;
-  color:#e5bd68;
-}
-
-.candle.red{
-  background:linear-gradient(90deg,#873d38,#ed8270 48%,#873d38);
-  box-shadow:0 0 15px #d85e5055,inset -5px 0 7px #622622;
-  color:#e77b69;
-}
-
-.c1{height:65px;animation-delay:-.4s}
-.c2{height:105px;animation-delay:-1s}
-.c3{height:145px;animation-delay:-.7s}
-.c4{height:85px;animation-delay:-1.5s}
-.c5{height:170px;animation-delay:-.3s}
-.c6{height:115px;animation-delay:-1.2s}
-.c7{height:75px;animation-delay:-.8s}
-
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-8px)}
-}
-
-.scene-label{
-  position:absolute;
-  bottom:4px;
-  color:#d5b76d;
-  font-size:10px;
-  letter-spacing:5px;
-  z-index:3;
-  opacity:.8;
-}
-
-/* البطاقة */
-
-.card{
-  position:relative;
-  z-index:4;
-  padding:27px 22px;
-  border:1px solid #b9944e66;
-  border-radius:23px;
-  background:linear-gradient(145deg,#192b26ed,#0d1714f5);
-  box-shadow:
-    0 20px 60px #0009,
-    inset 0 1px 1px #ffffff18;
-  backdrop-filter:blur(15px);
-}
-
-.label{
-  color:var(--gold);
-  font-size:14px;
-  margin-bottom:15px;
-  letter-spacing:1px;
-}
-
-.hint{
-  color:#b8c5bf;
-  font-size:13px;
-  line-height:2;
-  margin:0 0 17px;
-}
-
-button{
-  width:100%;
-  padding:16px;
-  margin-top:12px;
-  border:0;
-  border-radius:13px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.25s;
-}
-
-button:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.12);
-}
-
-button:active{transform:scale(.98)}
-
-.primary{
-  color:#111a14;
-  background:linear-gradient(110deg,#b78c3e,#f5d98b,#c39a4e);
-  box-shadow:0 7px 25px #d5ad5633;
-}
-
-.choices{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-}
-
-.choices button{
-  margin-top:0;
-  font-size:19px;
-  min-height:65px;
-}
-
-.buy{
-  color:white;
-  background:linear-gradient(145deg,#1d9e70,#07543b);
-  border:1px solid #4ed9a2;
-  box-shadow:0 7px 25px #12b77b33;
-}
-
-.sell{
-  color:white;
-  background:linear-gradient(145deg,#a84f43,#54231f);
-  border:1px solid #df8372;
-  box-shadow:0 7px 25px #bd514533;
-}
-
-.copy{
-  background:#263b33;
-  color:white;
-  border:1px solid #526b5f;
-}
-
-.share{
-  background:linear-gradient(110deg,#b78c3e,#f5d98b,#c39a4e);
-  color:#111a14;
-}
-
-.secondary{
-  background:transparent;
-  border:1px solid #8d7545;
-  color:#e5bd68;
-}
-
-#message{
-  font-size:22px;
-  line-height:2;
-  min-height:120px;
-  display:grid;
-  place-items:center;
-  color:#fff2cf;
-}
-
-.hidden{display:none!important}
-
-.note{
-  color:#8fa49a;
-  font-size:11px;
-  line-height:2;
-  margin-top:22px;
-}
-
-footer{
-  color:#7e9188;
-  font-size:11px;
-  margin-top:25px;
-  letter-spacing:3px;
-}
-
-@media(max-width:400px){
-  h1{font-size:31px}
-  .scene{height:250px}
-  .candles{gap:12px;transform:scale(.88)}
-  .card{padding:23px 16px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation:none!important;
-    transition:none!important;
-  }
-}
+:root{--gold:#e5bd68;--green:#19b889;--dark:#080d0c}
+body{margin:0;min-height:100vh;padding:30px 18px;display:flex;align-items:center;justify-content:center;overflow-x:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 30%,#174b3c 0%,transparent 42%),radial-gradient(ellipse at 50% 100%,#102b24 0%,transparent 45%),#080d0c}
+.container{width:100%;max-width:490px;text-align:center;position:relative}
+.brand{color:var(--gold);font-size:13px;letter-spacing:6px;font-weight:bold}
+h1{font-size:37px;margin:14px 0 8px;letter-spacing:1px;text-shadow:0 3px 25px #d8b45b33}h1 span{color:var(--gold)}
+.subtitle{color:#b5c5bd;line-height:2;font-size:14px}
+.scene{position:relative;height:285px;margin:15px auto 10px;display:flex;justify-content:center;align-items:center;perspective:900px;overflow:hidden;isolation:isolate}
+.scene::before{content:"";position:absolute;width:270px;height:180px;border-radius:50%;background:#16a878;filter:blur(75px);opacity:.22;transition:background .5s,opacity .5s}
+.scene::after{content:"";position:absolute;bottom:32px;width:300px;height:35px;border-radius:50%;background:#16c58b;filter:blur(28px);opacity:.2;transition:background .5s}
+.candles{height:220px;display:flex;align-items:center;justify-content:center;gap:17px;transform:rotateX(8deg);position:relative;z-index:2;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.candle{position:relative;width:28px;border-radius:4px;animation:float 3s ease-in-out infinite;transform-style:preserve-3d;transition:filter .35s}
+.candle::before{content:"";position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:2px;height:calc(100% + 60px);background:linear-gradient(to bottom,transparent,currentColor 18%,currentColor 85%,transparent);opacity:.9}
+.candle.green{background:linear-gradient(90deg,#08734e,#27e0a1 48%,#08734e);box-shadow:0 0 17px #12c98a55,inset -5px 0 7px #004a35;color:#27dca0}
+.candle.gold{background:linear-gradient(90deg,#99702d,#f9d783 48%,#99702d);box-shadow:0 0 17px #e5bd6855,inset -5px 0 7px #76521c;color:#e5bd68}
+.candle.red{background:linear-gradient(90deg,#873d38,#ed8270 48%,#873d38);box-shadow:0 0 15px #d85e5055,inset -5px 0 7px #622622;color:#e77b69}
+.c1{height:65px;animation-delay:-.4s}.c2{height:105px;animation-delay:-1s}.c3{height:145px;animation-delay:-.7s}.c4{height:85px;animation-delay:-1.5s}.c5{height:170px;animation-delay:-.3s}.c6{height:115px;animation-delay:-1.2s}.c7{height:75px;animation-delay:-.8s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.scene-label{position:absolute;bottom:4px;color:#d5b76d;font-size:10px;letter-spacing:5px;z-index:3;opacity:.8}
+/* حركة الاختيار */
+.scene.buy-burst::before{background:#16e6a0;opacity:.42}.scene.sell-burst::before{background:#ed5548;opacity:.38}
+.scene.buy-burst .candles{animation:buyRise .95s cubic-bezier(.16,.8,.25,1)}
+.scene.sell-burst .candles{animation:sellDrop .95s cubic-bezier(.16,.8,.25,1)}
+.scene.buy-burst .candle{filter:brightness(1.65) drop-shadow(0 0 12px #3fffc0)}
+.scene.sell-burst .candle{filter:brightness(1.45) drop-shadow(0 0 12px #ff5b4b)}
+.scene.buy-burst::after{background:#23e9a6;opacity:.48}.scene.sell-burst::after{background:#f15a4b;opacity:.45}
+@keyframes buyRise{0%{transform:rotateX(8deg) translateY(0) scale(1)}35%{transform:rotateX(8deg) translateY(-42px) scale(1.07)}65%{transform:rotateX(8deg) translateY(8px) scale(1.02)}100%{transform:rotateX(8deg) translateY(0) scale(1)}}
+@keyframes sellDrop{0%{transform:rotateX(8deg) translateY(0) scale(1)}35%{transform:rotateX(8deg) translateY(38px) scale(.96)}65%{transform:rotateX(8deg) translateY(-6px) scale(1.01)}100%{transform:rotateX(8deg) translateY(0) scale(1)}}
+.card{position:relative;z-index:4;padding:27px 22px;border:1px solid #b9944e66;border-radius:23px;background:linear-gradient(145deg,#192b26ed,#0d1714f5);box-shadow:0 20px 60px #0009,inset 0 1px 1px #ffffff18;backdrop-filter:blur(15px)}
+.label{color:var(--gold);font-size:14px;margin-bottom:15px;letter-spacing:1px}.hint{color:#b8c5bf;font-size:13px;line-height:2;margin:0 0 17px;min-height:1em}
+button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:13px;font-size:16px;font-weight:bold;cursor:pointer;transition:transform .25s,filter .25s,opacity .25s}button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:active{transform:scale(.98)}button:disabled{opacity:.55;cursor:wait}
+.primary{color:#111a14;background:linear-gradient(110deg,#b78c3e,#f5d98b,#c39a4e);box-shadow:0 7px 25px #d5ad5633}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choices button{margin-top:0;font-size:19px;min-height:65px}
+.buy{color:white;background:linear-gradient(145deg,#1d9e70,#07543b);border:1px solid #4ed9a2;box-shadow:0 7px 25px #12b77b33}.sell{color:white;background:linear-gradient(145deg,#a84f43,#54231f);border:1px solid #df8372;box-shadow:0 7px 25px #bd514533}
+.copy{background:#263b33;color:white;border:1px solid #526b5f}.share{background:linear-gradient(110deg,#b78c3e,#f5d98b,#c39a4e);color:#111a14}.secondary{background:transparent;border:1px solid #8d7545;color:#e5bd68}
+#message{font-size:22px;line-height:2;min-height:120px;display:grid;place-items:center;color:#fff2cf}
+.hidden{display:none!important}.note{color:#8fa49a;font-size:11px;line-height:2;margin-top:22px}footer{color:#7e9188;font-size:11px;margin-top:25px;letter-spacing:3px}
+@media(max-width:400px){h1{font-size:31px}.scene{height:250px}.candles{gap:12px;transform:scale(.88) rotateX(8deg)}.card{padding:23px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
-
 <body>
-
 <main class="container">
-
   <div class="brand">THE FUTURE STARTS HERE</div>
-
   <h1>GAME MAKERS <span>2027</span></h1>
-
-  <p class="subtitle">
-    لا تنتظر الفرصة... كن أنت من يصنعها.
-  </p>
-
-  <div class="scene" aria-hidden="true">
+  <p class="subtitle">لا تنتظر الفرصة... كن أنت من يصنعها.</p>
+  <div class="scene" id="marketScene" aria-hidden="true">
     <div class="candles">
-      <div class="candle green c1"></div>
-      <div class="candle gold c2"></div>
-      <div class="candle green c3"></div>
-      <div class="candle red c4"></div>
-      <div class="candle green c5"></div>
-      <div class="candle gold c6"></div>
-      <div class="candle green c7"></div>
+      <div class="candle green c1"></div><div class="candle gold c2"></div><div class="candle green c3"></div><div class="candle red c4"></div><div class="candle green c5"></div><div class="candle gold c6"></div><div class="candle green c7"></div>
     </div>
     <div class="scene-label">MARKET · MINDSET · FUTURE</div>
   </div>
-
   <section class="card" aria-live="polite">
-
     <div id="welcomeStage">
       <div class="label">✦ رحلتك نحو 2027 تبدأ الآن ✦</div>
-      <p class="hint">
-        سنة جديدة، عقلية أقوى، وفرص جديدة.<br>
-        هل أنت مستعد لاكتشاف رسالتك؟
-      </p>
-      <button class="primary" onclick="startExperience()">
-        ابدأ التجربة الآن
-      </button>
+      <p class="hint">سنة جديدة، عقلية أقوى، وفرص جديدة.<br>هل أنت مستعد لاكتشاف رسالتك؟</p>
+      <button class="primary" onclick="startExperience()">ابدأ التجربة الآن</button>
     </div>
-
     <div id="choiceStage" class="hidden">
       <div class="label">✦ اختر اتجاهك ✦</div>
-      <p class="hint">
-        أمامك خياران... اختر واحداً واكتشف رسالتك.
-      </p>
+      <p class="hint">أمامك خياران... اختر واحداً واكتشف رسالتك.</p>
       <div class="choices">
         <button class="buy" onclick="revealMessage('BUY')">BUY ↑</button>
         <button class="sell" onclick="revealMessage('SELL')">SELL ↓</button>
       </div>
+      <p id="assignmentStatus" class="hint" role="status" aria-live="polite"></p>
     </div>
-
     <div id="messageStage" class="hidden">
       <div class="label">✦ رسالتك الخاصة لعام 2027 ✦</div>
       <div id="message"></div>
-      <button class="share" onclick="shareMessage()">
-        شارك رسالتك مع أصدقائك
-      </button>
-      <button class="copy" onclick="copyMessage()">
-        نسخ الرسالة
-      </button>
-      <button class="secondary" onclick="restartExperience()">
-        إعادة التجربة
-      </button>
+      <button class="share" onclick="shareMessage()">شارك رسالتك مع أصدقائك</button>
+      <button class="copy" onclick="copyMessage()">نسخ الرسالة</button>
+      <button class="secondary" onclick="restartExperience()">إعادة التجربة</button>
     </div>
-
   </section>
-
-  <p class="note">
-    التداول يحتاج إلى العلم والصبر وإدارة المخاطر.<br>
-    الاختيار هنا تفاعلي وترفيهي وليس توصية تداول.
-  </p>
-
+  <p class="note">التداول يحتاج إلى العلم والصبر وإدارة المخاطر.<br>الاختيار هنا تفاعلي وترفيهي وليس توصية تداول.</p>
   <footer>GAME MAKERS · WELCOME 2027</footer>
-
 </main>
-
 <script>
-const messages = [
-"لا تبحث عن صفقة كل يوم؛ ابحث عن القرار الصحيح.",
-"رأس مالك أمانة، حافظ عليه بإدارة المخاطر.",
-"المتداول الناجح لا يطارد السوق، بل ينتظر فرصته.",
-"الانضباط أهم من الحظ، والخطة أهم من العاطفة.",
-"لا تجعل خسارة واحدة تنسيك هدفك الكبير.",
-"السوق مليء بالفرص، فلا تستعجل الدخول.",
-"تعلم من أخطائك، ولا تدفع ثمن الخطأ مرتين.",
-"النجاح في التداول يبدأ بالتحكم بنفسك.",
-"إذا فاتتك صفقة، لا تقلق؛ هناك فرص أخرى.",
-"لا تدخل السوق للانتقام من خسارتك!",
-"اجعل طموحك كبيراً ومخاطرتك محسوبة.",
-"ابتسم، حتى الشمعة الحمراء لها نهاية!",
-"ليس المطلوب أن تربح دائماً، بل أن تدير خسائرك بذكاء.",
-"خطوة صغيرة كل يوم تصنع فرقاً كبيراً.",
-"في GAME MAKERS نتعلم، نتطور، ونصنع الفرص."
-];
+const ASSIGNMENT_API = "https://eqjdhxexiefpzgxeljbi.supabase.co/functions/v1/gm-assign-message";
+const telegramApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+let myMessage = "";
+let isAssigning = false;
+if (telegramApp) { telegramApp.ready(); telegramApp.expand(); }
 
-const storageKey = "game-makers-2027-message";
-let myMessage = messages[0];
-
-function getSavedMessage(){
-  try{
-    let saved = localStorage.getItem(storageKey);
-    if(saved !== null){
-      let index = Number(saved);
-      if(Number.isInteger(index) && index >= 0 && index < messages.length){
-        return messages[index];
-      }
-    }
-    let index = Math.floor(Math.random()*messages.length);
-    localStorage.setItem(storageKey,String(index));
-    return messages[index];
-  }catch(e){
-    return messages[Math.floor(Math.random()*messages.length)];
+function showStage(stage) {
+  document.getElementById("welcomeStage").classList.toggle("hidden", stage !== "welcome");
+  document.getElementById("choiceStage").classList.toggle("hidden", stage !== "choice");
+  document.getElementById("messageStage").classList.toggle("hidden", stage !== "message");
+}
+function startExperience() { showStage("choice"); }
+function animateMarket(choice) {
+  const scene = document.getElementById("marketScene");
+  scene.classList.remove("buy-burst", "sell-burst");
+  void scene.offsetWidth;
+  scene.classList.add(choice === "BUY" ? "buy-burst" : "sell-burst");
+  window.setTimeout(() => scene.classList.remove("buy-burst", "sell-burst"), 1200);
+}
+async function revealMessage(choice) {
+  if (isAssigning) return;
+  const status = document.getElementById("assignmentStatus");
+  const buttons = document.querySelectorAll(".choices button");
+  const initData = telegramApp && telegramApp.initData;
+  animateMarket(choice);
+  if (!initData) {
+    status.textContent = "افتح التجربة من داخل بوت تيليجرام عبر زر ابدأ التجربة.";
+    return;
+  }
+  isAssigning = true;
+  buttons.forEach(button => button.disabled = true);
+  status.textContent = "لحظة... نجهّز رسالتك الخاصة لعام 2027.";
+  try {
+    const response = await fetch(ASSIGNMENT_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData, choice })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || data.message || `خطأ في الخادم (${response.status})`);
+    myMessage = data.message || data.assigned_message || "";
+    if (!myMessage) throw new Error("لم تصل الرسالة من الخادم. تحقق من صيغة الرد.");
+    document.getElementById("message").textContent = myMessage;
+    showStage("message");
+  } catch (error) {
+    status.textContent = error.message || "تعذّر الاتصال. حاول مجدداً.";
+  } finally {
+    isAssigning = false;
+    buttons.forEach(button => button.disabled = false);
   }
 }
-
-function showStage(stage){
-  document.getElementById("welcomeStage").classList.toggle("hidden",stage!=="welcome");
-  document.getElementById("choiceStage").classList.toggle("hidden",stage!=="choice");
-  document.getElementById("messageStage").classList.toggle("hidden",stage!=="message");
-}
-
-function startExperience(){
-  showStage("choice");
-}
-
-function revealMessage(choice){
-  myMessage = getSavedMessage();
-  document.getElementById("message").textContent = myMessage;
-  showStage("message");
-}
-
-function restartExperience(){
-  showStage("welcome");
-}
-
-async function copyMessage(){
+function restartExperience() { showStage("welcome"); }
+async function copyMessage() {
+  if (!myMessage) return;
   const text = myMessage + "\n\nGAME MAKERS 2027";
-  try{
-    await navigator.clipboard.writeText(text);
-    alert("تم نسخ رسالتك بنجاح!");
-  }catch(e){
-    alert(text);
-  }
+  try { await navigator.clipboard.writeText(text); alert("تم نسخ رسالتك بنجاح!"); }
+  catch (error) { alert(text); }
 }
-
-async function shareMessage(){
+async function shareMessage() {
+  if (!myMessage) return;
   const text = myMessage + "\n\nGAME MAKERS 2027";
-  if(navigator.share){
-    try{
-      await navigator.share({
-        title:"GAME MAKERS 2027",
-        text:text,
-        url:location.href
-      });
-    }catch(e){}
-  }else{
-    copyMessage();
-  }
+  if (navigator.share) {
+    try { await navigator.share({ title: "GAME MAKERS 2027", text, url: location.href }); }
+    catch (error) {}
+  } else { await copyMessage(); }
 }
-
 showStage("welcome");
 </script>
-
 </body>
 </html>
