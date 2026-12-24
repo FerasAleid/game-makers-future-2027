@@ -61,8 +61,22 @@ button:disabled{opacity:.5;cursor:wait;transform:none}
 .sell{color:white;background:linear-gradient(145deg,#a84f43,#54231f);border:1px solid #df8372;box-shadow:0 7px 22px #bd514533}
 .copy{background:#263b33;color:white;border:1px solid #526b5f}
 .secondary{background:transparent;border:1px solid #8d7545;color:#e5bd68}
-.event-invite{display:block;width:100%;margin-top:12px;padding:15px 12px;border:1px solid #f0d49a;border-radius:11px;color:#17130b;text-decoration:none;font:800 13px Alexandria,sans-serif;background:linear-gradient(110deg,#8c672a,#d8b46a,#f0d49a,#b98d43);box-shadow:0 6px 0 #5c411b,0 10px 25px #d5ad5633;transition:filter .2s,transform .2s}
+.invite-wrap{margin-top:20px;padding:17px 13px 15px;border:1px solid #d8b46a88;border-radius:17px;background:radial-gradient(ellipse at 50% 0%,#d8b46a20,transparent 72%),linear-gradient(145deg,#2b2110aa,#111a15);box-shadow:0 0 0 1px #d8b46a22,inset 0 1px #fff2,0 12px 30px #0006;position:relative;overflow:hidden}
+.invite-wrap:before{content:"";position:absolute;inset:-70% -30%;background:linear-gradient(110deg,transparent 42%,#fff2 50%,transparent 58%);transform:translateX(-70%);animation:inviteShine 4s ease-in-out infinite;pointer-events:none}
+@keyframes inviteShine{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
+.invite-kicker{position:relative;color:#f0d49a;font:700 10px Orbitron,sans-serif;letter-spacing:2px;direction:ltr;margin-bottom:8px}
+.invite-copy{position:relative;color:#f7e7c2;font-size:12px;line-height:1.9;margin:0 0 10px}
+.event-invite{position:relative;display:block;width:100%;margin:0;padding:17px 12px;border:1px solid #fff0c8;border-radius:12px;color:#17130b;text-decoration:none;font:900 15px Alexandria,sans-serif;background:linear-gradient(110deg,#9a702c,#e1bf73 38%,#fff0c4 52%,#c39445);box-shadow:0 6px 0 #60451d,0 0 25px #d8b46a55,inset 0 1px #fff;transition:filter .2s,transform .2s;animation:invitePulse 2.8s ease-in-out infinite}
 .event-invite:hover{filter:brightness(1.12);transform:translateY(-2px)}
+@keyframes invitePulse{0%,100%{box-shadow:0 6px 0 #60451d,0 0 15px #d8b46a33,inset 0 1px #fff}50%{box-shadow:0 6px 0 #60451d,0 0 30px #f0d49a88,inset 0 1px #fff}}
+.card-preview{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:#020605ed;backdrop-filter:blur(10px)}
+.card-preview.open{display:flex}
+.card-preview-panel{width:min(100%,520px);max-height:92dvh;overflow:auto;padding:14px;border:1px solid #d8b46a88;border-radius:18px;background:linear-gradient(145deg,#192b26,#080d0c);box-shadow:0 20px 70px #000b;text-align:center}
+.card-preview img{display:block;width:100%;height:auto;max-height:62dvh;object-fit:contain;border-radius:10px;background:#080d0c;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+.card-preview p{color:#f0d49a;font-size:12px;line-height:1.9;margin:12px 4px}
+.card-preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card-preview-actions button,.card-preview-actions a{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:10px;border-radius:10px;text-decoration:none;font:700 12px Alexandria,sans-serif}
+.card-preview-close{grid-column:1/-1;background:transparent;color:#e5bd68;border:1px solid #8d7545}
 #assignmentStatus{margin:13px 0 0;color:#d7c18f;font-size:11px;line-height:1.8}
 #message{font-size:20px;line-height:2;min-height:110px;display:grid;place-items:center;color:#fff2cf;white-space:pre-wrap}
 .hidden{display:none!important}
@@ -86,6 +100,28 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
 @keyframes readyIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:420px){body{padding:18px 12px}.market-shell{height:300px}.chart-box{top:34%;height:45%}.card{padding:22px 15px}.brand-mark{top:14%}.choices{gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* VIP ticket reveal: a gold market-break moment */
+.invite-ticket{margin-top:24px;padding:18px 16px 15px;border:1px solid #e4c47f;border-radius:18px;background:radial-gradient(ellipse at 50% 5%,#d8b46a35,transparent 58%),linear-gradient(145deg,#241c10 0%,#111914 52%,#090e0c 100%);box-shadow:0 0 0 1px #d8b46a22,inset 0 1px #fff3,0 15px 38px #0009;transform-origin:50% 0;animation:ticketReveal .95s cubic-bezier(.16,.85,.25,1) both;overflow:hidden}
+@keyframes ticketReveal{0%{opacity:0;transform:translateY(24px) scale(.94);filter:brightness(1.8)}65%{opacity:1;transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:none;filter:none}}
+.ticket-topline,.ticket-foot{display:flex;justify-content:space-between;gap:8px;color:#c9a765;font:700 9px Orbitron,sans-serif;letter-spacing:1.2px;direction:ltr}
+.invite-crown{font-size:35px;line-height:1.2;color:#f0d49a;text-shadow:0 0 20px #e4bd6b99;margin:12px 0 2px}
+.invite-kicker{color:#f0d49a;font:900 11px Orbitron,sans-serif;letter-spacing:3px;direction:ltr}
+.invite-event-name{margin:8px 0 2px;color:#fff0c8;font:900 clamp(20px,5vw,29px) Orbitron,sans-serif;letter-spacing:1px;direction:ltr;text-shadow:0 0 22px #d8b46a55}
+.invite-event-name em{font-style:normal;color:#d8b46a}
+.ticket-divider{display:flex;align-items:center;gap:10px;margin:12px 0;color:#d8b46a}
+.ticket-divider:before,.ticket-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d8b46a99)}
+.ticket-divider:after{transform:rotate(180deg)}
+.invite-copy{position:relative;color:#f7e7c2;font-size:12px;line-height:2;margin:0 0 15px}
+.invite-copy strong{color:#fff0c8}
+.event-invite{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;min-height:66px;padding:11px 12px;border:1px solid #fff4d5;border-radius:12px;color:#17130b;text-decoration:none;background:linear-gradient(110deg,#9a702c,#e1bf73 38%,#fff0c4 52%,#c39445);box-shadow:0 6px 0 #60451d,0 0 28px #d8b46a66,inset 0 1px #fff;animation:invitePulse 2.4s ease-in-out infinite}
+.event-invite span{font:900 17px Alexandria,sans-serif}
+.event-invite small{font:800 8px Orbitron,sans-serif;letter-spacing:1px}
+.ticket-foot{justify-content:center;margin-top:14px;font-size:8px;letter-spacing:2px}
+.market-shell.breaking{animation:marketBreakGlow .9s ease-out}
+@keyframes marketBreakGlow{0%{filter:brightness(1)}35%{filter:brightness(1.65)}100%{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.invite-ticket,.market-shell.breaking,.event-invite{animation:none!important}}
+
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -138,7 +174,16 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
       <div id="message"></div>
       <button class="share" onclick="shareMessage()">شارك بطاقة رسالتك كصورة</button>
       <button class="copy" onclick="downloadMessageCard()">تحميل صورة رسالتي</button>
-      <a class="event-invite" href="https://gm-vs.com/event/i/17B32Dn1" target="_blank" rel="noopener noreferrer">✦ احجز مكانك في GAME MAKERS 2027 ✦</a>
+      <div class="invite-wrap invite-ticket" id="eventInvite">
+        <div class="ticket-topline"><span>GM-GO · GROUPE 2</span><span>2027 / VIP</span></div>
+        <div class="invite-crown" aria-hidden="true">♛</div>
+        <div class="invite-kicker">YOU ARE INVITED</div>
+        <div class="invite-event-name">GAME MAKERS <em>2027</em></div>
+        <div class="ticket-divider"><span>✦</span></div>
+        <p class="invite-copy"><strong>رسالتك وصلت... والآن حان دورك لتكون جزءاً من الحدث.</strong><br>لا تكتفِ بمتابعة الرحلة؛ كن أحد صُنّاعها.</p>
+        <a class="event-invite" href="https://gm-vs.com/event/i/17B32Dn1" target="_blank" rel="noopener noreferrer"><span>احجز مكانك الآن</span><small>REGISTER YOUR ATTENDANCE&nbsp; ↗</small></a>
+        <div class="ticket-foot">YOUR NEXT MOVE STARTS HERE</div>
+      </div>
       <button class="secondary" onclick="copyMessage()">نسخ نص الرسالة</button>
       <button class="secondary" onclick="restartExperience()">إعادة التجربة</button>
     </div>
@@ -147,6 +192,17 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
   <p class="note">التداول يحتاج إلى العلم والصبر وإدارة المخاطر.<br>الاختيار هنا تفاعلي وترفيهي وليس توصية تداول.</p>
   <footer>GAME MAKERS · WELCOME 2027</footer>
 </main>
+<div class="card-preview" id="cardPreview" role="dialog" aria-modal="true" aria-label="بطاقة رسالتك">
+  <div class="card-preview-panel">
+    <img id="cardPreviewImage" alt="بطاقة رسالتك في GAME MAKERS 2027">
+    <p>اضغط مطولاً على الصورة لحفظها في هاتفك، أو استخدم زر المشاركة إذا كان متاحاً.</p>
+    <div class="card-preview-actions">
+      <a id="cardOpenImage" class="primary" href="#" download="game-makers-2027-message.png">حفظ الصورة</a>
+      <button id="cardNativeShare" class="share" type="button" onclick="sharePreviewImage()">مشاركة الصورة</button>
+      <button class="card-preview-close" type="button" onclick="closeCardPreview()">إغلاق</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const ASSIGNMENT_API = "https://eqjdhxexiefpzgxeljbi.supabase.co/functions/v1/gm-assign-message";
@@ -394,6 +450,10 @@ function showAssignedMessage() {
   }
   document.getElementById("message").textContent = myMessage;
   showStage("message");
+  const scene = document.getElementById("marketScene");
+  if (scene) { scene.classList.add("breaking"); window.setTimeout(() => scene.classList.remove("breaking"), 950); }
+  const ticket = document.getElementById("eventInvite");
+  if (ticket) { ticket.style.animation = "none"; void ticket.offsetWidth; ticket.style.animation = "ticketReveal .95s cubic-bezier(.16,.85,.25,1) both"; }
 }
 async function revealMessage(choice) {
   if (isAssigning) return;
@@ -547,32 +607,61 @@ async function createMessageCardBlob() {
   c.fillText("WELCOME TO 2027", 540, 1230);
   return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("تعذّر إنشاء صورة الرسالة.")), "image/png"));
 }
+let currentCardBlob = null;
+let currentCardUrl = null;
+
+function showCardPreview(blob) {
+  if (currentCardUrl) URL.revokeObjectURL(currentCardUrl);
+  currentCardBlob = blob;
+  currentCardUrl = URL.createObjectURL(blob);
+  document.getElementById("cardPreviewImage").src = currentCardUrl;
+  document.getElementById("cardOpenImage").href = currentCardUrl;
+  document.getElementById("cardPreview").classList.add("open");
+}
+function closeCardPreview() {
+  document.getElementById("cardPreview").classList.remove("open");
+}
 async function downloadMessageCard() {
+  if (!myMessage) { alert("اكشف رسالتك أولاً."); return; }
   try {
     const blob = await createMessageCardBlob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = "game-makers-2027-message.png";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  } catch (error) { alert(error.message || "تعذّر تحميل الصورة."); }
+    showCardPreview(blob);
+  } catch (error) {
+    alert(error.message || "تعذّر تجهيز صورة الرسالة.");
+  }
 }
 async function shareMessage() {
-  if (!myMessage) return;
+  if (!myMessage) { alert("اكشف رسالتك أولاً."); return; }
   try {
     const blob = await createMessageCardBlob();
+    showCardPreview(blob);
     const file = new File([blob], "game-makers-2027-message.png", {type:"image/png"});
-    const text = myMessage + "\n\nGAME MAKERS 2027";
-    if (navigator.canShare && navigator.canShare({files:[file]})) {
-      await navigator.share({files:[file], title:"GAME MAKERS 2027", text});
-    } else {
-      await downloadMessageCard();
-      alert("تم تجهيز صورة رسالتك. يمكنك الآن إرفاقها ومشاركتها من هاتفك.");
+    if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+      try {
+        await navigator.share({files:[file], title:"GAME MAKERS 2027", text:myMessage + "\n\nGAME MAKERS 2027"});
+      } catch (shareError) {
+        if (!shareError || shareError.name !== "AbortError") {
+          document.getElementById("cardPreview").classList.add("open");
+        }
+      }
     }
   } catch (error) {
-    if (error && error.name === "AbortError") return;
-    try { await downloadMessageCard(); }
-    catch (_) { alert("تعذّرت مشاركة الصورة حالياً."); }
+    alert(error.message || "تعذّر تجهيز بطاقة المشاركة.");
+  }
+}
+async function sharePreviewImage() {
+  if (!currentCardBlob) return;
+  try {
+    const file = new File([currentCardBlob], "game-makers-2027-message.png", {type:"image/png"});
+    if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:"GAME MAKERS 2027", text:myMessage + "\n\nGAME MAKERS 2027"});
+    } else {
+      alert("المشاركة المباشرة غير مدعومة في هذه النافذة. اضغط مطولاً على الصورة واختر حفظ الصورة أو مشاركتها.");
+    }
+  } catch (error) {
+    if (!error || error.name !== "AbortError") {
+      alert("لم يتم فتح المشاركة. يمكنك الضغط مطولاً على الصورة لحفظها أو مشاركتها.");
+    }
   }
 }
 
