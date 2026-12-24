@@ -1,128 +1,128 @@
 
-/* GAME MAKERS 2027 — isolated image sharing helper
-   No Telegram/Supabase/API or message-assignment logic is changed here. */
-
+/* GAME MAKERS 2027 — Telegram-native card sharing.
+   Uses a separate Edge Function. Does not alter message assignment. */
 (function () {
   "use strict";
 
-  const FILE_NAME = "game-makers-2027-message.png";
-  const MIME = "image/png";
+  const API = "https://eqjdhxexiefpzgxeljbi.supabase.co/functions/v1/gm-share-card";
+  const FILE_NAME = "game-makers-2027-message.jpg";
 
-  function makeFile(blob) {
-    return new File([blob], FILE_NAME, {
-      type: MIME,
-      lastModified: Date.now()
+  function convertToJpeg(blob) {
+    return createImageBitmap(blob).then(function (bitmap) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#080d0c";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (jpeg) {
+          if (jpeg) resolve(jpeg);
+          else reject(new Error("تعذّر تحويل البطاقة إلى JPEG."));
+        }, "image/jpeg", 0.92);
+      });
     });
   }
 
-  function showFallback(message) {
-    const note = document.querySelector("#cardPreview p");
-    if (note) note.textContent = message;
+  function blobToBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onerror = function () {
+        reject(new Error("تعذّرت قراءة صورة البطاقة."));
+      };
+      reader.onload = function () {
+        const dataUrl = String(reader.result || "");
+        resolve(dataUrl.slice(dataUrl.indexOf(",") + 1));
+      };
+      reader.readAsDataURL(blob);
+    });
   }
 
-  function download(blob, fileName) {
-    if (!blob) return false;
+  async function prepareImage(blob, initData, caption, prepareShare) {
+    if (!blob) throw new Error("لم يتم إنشاء صورة البطاقة.");
+    if (!initData) throw new Error("افتح التجربة من داخل Telegram أولاً.");
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+    const jpeg = await convertToJpeg(blob);
+    const imageBase64 = await blobToBase64(jpeg);
 
-    link.href = url;
-    link.download = fileName || FILE_NAME;
-    link.rel = "noopener";
-    link.style.position = "fixed";
-    link.style.left = "-10000px";
+    const response = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        initData: initData,
+        imageBase64: imageBase64,
+        caption: caption || "GAME MAKERS 2027",
+        prepareShare: Boolean(prepareShare)
+      })
+    });
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    // Keep URL alive briefly for Android/WebView handling.
-    window.setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 60000);
-
-    showFallback(
-      "إذا لم يبدأ الحفظ تلقائياً، اضغط مطولاً على صورة البطاقة واختر حفظ الصورة. ويمكنك بعدها إرفاقها في Telegram من المعرض."
-    );
-
-    return true;
+    const data = await response.json().catch(function () { return {}; });
+    if (!response.ok) {
+      throw new Error(data.error || "تعذّر تجهيز البطاقة عبر البوت.");
+    }
+    return data;
   }
 
-  function share(blob, messageText) {
-    if (!blob) return;
+  async function download(blob, fileName, initData) {
+    const data = await prepareImage(blob, initData, "", false);
+    const tg = window.Telegram && window.Telegram.WebApp;
 
-    // Must be called directly from the user's tap.
-    if (typeof navigator.share === "function") {
-      let file;
+    if (!data.downloadUrl) throw new Error("لم يصل رابط تنزيل الصورة.");
 
-      try {
-        file = makeFile(blob);
-      } catch (e) {
-        download(blob, FILE_NAME);
-        return;
-      }
-
-      try {
-        const payload = {
-          files: [file],
-          title: "GAME MAKERS 2027",
-          text:
-            (messageText || "") +
-            "\n\nGAME MAKERS 2027"
-        };
-
-        if (
-          typeof navigator.canShare === "function" &&
-          !navigator.canShare({ files: [file] })
-        ) {
-          download(blob, FILE_NAME);
-
-          showFallback(
-            "هذه النافذة لا تقبل مشاركة ملفات الصور. بدأنا حفظ البطاقة؛ افتح Telegram وأرفق الصورة من المعرض."
-          );
-          return;
+    if (
+      tg &&
+      typeof tg.downloadFile === "function" &&
+      (!tg.isVersionAtLeast || tg.isVersionAtLeast("8.0"))
+    ) {
+      tg.downloadFile({
+        url: data.downloadUrl + "&download=1",
+        file_name: fileName || FILE_NAME
+      }, function (accepted) {
+        if (!accepted && tg.showAlert) {
+          tg.showAlert("لم يتم تأكيد تنزيل الصورة.");
         }
-
-        // Invoke immediately inside the button click.
-        const result = navigator.share(payload);
-
-        Promise.resolve(result)
-          .then(function () {
-            // User chooses Telegram and the destination chat.
-          })
-          .catch(function (error) {
-            if (error && error.name === "AbortError") {
-              return;
-            }
-
-            download(blob, FILE_NAME);
-
-            showFallback(
-              "تعذّرت المشاركة المباشرة من نافذة Telegram. بدأ حفظ الصورة؛ أرفقها من المعرض داخل المحادثة."
-            );
-          });
-
-      } catch (error) {
-        download(blob, FILE_NAME);
-
-        showFallback(
-          "تعذّرت المشاركة المباشرة. بدأ حفظ الصورة؛ أرفقها من المعرض داخل Telegram."
-        );
-      }
-
-      return;
+      });
+      return data;
     }
 
-    download(blob, FILE_NAME);
+    if (tg && typeof tg.openLink === "function") tg.openLink(data.downloadUrl);
+    else window.open(data.downloadUrl, "_blank", "noopener");
 
-    showFallback(
-      "المشاركة المباشرة للصور غير مدعومة في هذه النافذة. احفظ البطاقة ثم أرفقها من معرض الهاتف في Telegram."
-    );
+    return data;
+  }
+
+  async function share(blob, messageText, initData) {
+    const tg = window.Telegram && window.Telegram.WebApp;
+
+    if (!tg || typeof tg.shareMessage !== "function") {
+      throw new Error("تحديث Telegram مطلوب لدعم مشاركة الصور من Mini App (الإصدار 8.0 أو أحدث).");
+    }
+
+    if (tg.isVersionAtLeast && !tg.isVersionAtLeast("8.0")) {
+      throw new Error("حدّث Telegram إلى الإصدار 8.0 أو أحدث ثم أعد المحاولة.");
+    }
+
+    const caption = (messageText || "") + "\n\nGAME MAKERS 2027";
+    const data = await prepareImage(blob, initData, caption, true);
+
+    if (!data.preparedMessageId) {
+      throw new Error("لم يتمكن البوت من تجهيز رسالة المشاركة.");
+    }
+
+    tg.shareMessage(data.preparedMessageId, function (sent) {
+      if (!sent && tg.showAlert) {
+        tg.showAlert("لم يتم إرسال البطاقة. يمكنك المحاولة مرة أخرى.");
+      }
+    });
+
+    return data;
   }
 
   window.GMShare = Object.freeze({
-    share: share,
-    download: download
+    download: download,
+    share: share
   });
-
 })();
