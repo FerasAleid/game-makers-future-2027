@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  const API = "https://eqjdhxexiefpzgxeljbi.supabase.co/functions/v1/smart-function";
+  const API = "https://eqjdhxexiefpzgxeljbi.supabase.co/functions/v1/gm-share-card";
   const FILE_NAME = "game-makers-2027-message.jpg";
 
   function convertToJpeg(blob) {
