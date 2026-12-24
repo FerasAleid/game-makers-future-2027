@@ -207,7 +207,7 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
 <div class="card-preview" id="cardPreview" role="dialog" aria-modal="true" aria-label="بطاقة رسالتك">
   <div class="card-preview-panel">
     <img id="cardPreviewImage" alt="بطاقة رسالتك في GAME MAKERS 2027">
-    <p>اضغط مطولاً على الصورة لحفظها في هاتفك، أو استخدم زر المشاركة إذا كان متاحاً.</p>
+    <p>اضغط «مشاركة الصورة» لإرسال البطاقة عبر التطبيقات. إذا لم تدعم نافذة Telegram ذلك، سيُحفظ الملف لتُرفقه من المعرض.</p>
     <div class="card-preview-actions">
       <a id="cardOpenImage" class="primary" href="#" download="game-makers-2027-message.png">حفظ الصورة</a>
       <button id="cardNativeShare" class="share" type="button" onclick="sharePreviewImage()">مشاركة الصورة</button>
@@ -649,38 +649,48 @@ async function downloadMessageCard() {
     alert(error.message || "تعذّر تجهيز صورة الرسالة.");
   }
 }
+function downloadCurrentCard() {
+  if (!currentCardBlob) return;
+  const url = currentCardUrl || URL.createObjectURL(currentCardBlob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "game-makers-2027-message.png";
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
 async function shareMessage() {
   if (!myMessage) { alert("اكشف رسالتك أولاً."); return; }
   try {
     const blob = await createMessageCardBlob();
     showCardPreview(blob);
-    const file = new File([blob], "game-makers-2027-message.png", {type:"image/png"});
-    if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
-      try {
-        await navigator.share({files:[file], title:"GAME MAKERS 2027", text:myMessage + "\n\nGAME MAKERS 2027"});
-      } catch (shareError) {
-        if (!shareError || shareError.name !== "AbortError") {
-          document.getElementById("cardPreview").classList.add("open");
-        }
-      }
-    }
+    // The next tap invokes the native share sheet while user activation is active.
   } catch (error) {
     alert(error.message || "تعذّر تجهيز بطاقة المشاركة.");
   }
 }
-async function sharePreviewImage() {
+function sharePreviewImage() {
   if (!currentCardBlob) return;
-  try {
-    const file = new File([currentCardBlob], "game-makers-2027-message.png", {type:"image/png"});
-    if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
-      await navigator.share({files:[file], title:"GAME MAKERS 2027", text:myMessage + "\n\nGAME MAKERS 2027"});
-    } else {
-      alert("المشاركة المباشرة غير مدعومة في هذه النافذة. اضغط مطولاً على الصورة واختر حفظ الصورة أو مشاركتها.");
+  const file = new File([currentCardBlob], "game-makers-2027-message.png", {type:"image/png"});
+  if (navigator.share) {
+    let sharePromise;
+    try {
+      // Call synchronously from the button tap; don't await before navigator.share.
+      sharePromise = navigator.share({files:[file], title:"GAME MAKERS 2027", text:myMessage + "\n\nGAME MAKERS 2027"});
+    } catch (error) {
+      sharePromise = Promise.reject(error);
     }
-  } catch (error) {
-    if (!error || error.name !== "AbortError") {
-      alert("لم يتم فتح المشاركة. يمكنك الضغط مطولاً على الصورة لحفظها أو مشاركتها.");
-    }
+    Promise.resolve(sharePromise).catch(error => {
+      if (error && error.name === "AbortError") return;
+      downloadCurrentCard();
+      const note = document.querySelector("#cardPreview p");
+      if (note) note.textContent = "هذه النسخة من Telegram لا تسمح بإرسال الصورة مباشرة. بدأ حفظ البطاقة؛ افتح Telegram ثم أرفق الصورة من المعرض أو مجلد التنزيلات.";
+    });
+  } else {
+    downloadCurrentCard();
+    const note = document.querySelector("#cardPreview p");
+    if (note) note.textContent = "المشاركة المباشرة للصور غير متاحة في نافذة Telegram هذه. بدأ حفظ البطاقة؛ افتح Telegram وأرفق الصورة من المعرض أو التنزيلات.";
   }
 }
 
