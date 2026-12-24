@@ -649,9 +649,21 @@ async function downloadMessageCard() {
     alert(error.message || "تعذّر تجهيز صورة الرسالة.");
   }
 }
-function downloadCurrentCard() {
+async function downloadCurrentCard() {
   if (!currentCardBlob) return;
-  if (window.GMShare) window.GMShare.download(currentCardBlob, "game-makers-2027-message.png");
+  if (!window.GMShare) {
+    alert("تعذّر تحميل أداة المشاركة. أعد فتح التجربة وحاول مجدداً.");
+    return;
+  }
+  try {
+    await window.GMShare.download(
+      currentCardBlob,
+      "game-makers-2027-message.jpg",
+      telegramApp && telegramApp.initData
+    );
+  } catch (error) {
+    alert(error.message || "تعذّر تنزيل صورة الرسالة.");
+  }
 }
 async function shareMessage() {
   if (!myMessage) { alert("اكشف رسالتك أولاً."); return; }
@@ -662,12 +674,20 @@ async function shareMessage() {
     alert(error.message || "تعذّر تجهيز بطاقة المشاركة.");
   }
 }
-function sharePreviewImage() {
+async function sharePreviewImage() {
   if (!currentCardBlob) return;
-  if (window.GMShare) {
-    window.GMShare.share(currentCardBlob, myMessage);
-  } else {
+  if (!window.GMShare) {
     alert("تعذّر تحميل أداة المشاركة. أعد فتح التجربة وحاول مجدداً.");
+    return;
+  }
+  try {
+    await window.GMShare.share(
+      currentCardBlob,
+      myMessage,
+      telegramApp && telegramApp.initData
+    );
+  } catch (error) {
+    alert(error.message || "تعذّرت مشاركة بطاقة الرسالة.");
   }
 }
 
@@ -693,6 +713,6 @@ window.setInterval(() => {
 }, 520);
 showStage("welcome");
 </script>
-<script src="./share.js?v=1" defer></script>
+<script src="./share.js?v=2" defer></script>
 </body>
 </html>
