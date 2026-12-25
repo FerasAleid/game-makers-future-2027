@@ -14,8 +14,6 @@ body{margin:0;min-height:100vh;padding:26px 16px 30px;display:flex;align-items:c
 .brand-kicker{color:var(--gold);font:500 10px Orbitron;letter-spacing:5px;direction:ltr}
 h1{font:900 clamp(29px,7vw,42px) Orbitron;margin:13px 0 7px;letter-spacing:1.5px;text-shadow:0 3px 25px #d8b45b33;direction:ltr}
 h1 span{color:var(--gold)}
-
-/* GM-GO / GROUPE 2 signature — decorative only */
 .gm-go-signature{direction:ltr;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:1px 0 7px;line-height:1;animation:gmSignatureIn 1.1s cubic-bezier(.2,.8,.2,1) both}
 .gm-go-signature strong{position:relative;display:inline-block;font:900 15px Orbitron,sans-serif;letter-spacing:4px;background:linear-gradient(100deg,#8f6a31 0%,#f4dda7 24%,#c49a50 48%,#fff0c8 62%,#a77b38 82%,#f0d49a 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #d8b46a44);animation:gmMetalSweep 4.8s ease-in-out infinite}
 .gm-go-signature span{display:inline-block;font:900 16px Orbitron,sans-serif!important;letter-spacing:5px;color:#ffe8b0!important;-webkit-text-fill-color:#ffe8b0;text-shadow:0 0 4px #fff0c8,0 0 10px #f0d49a,0 0 22px #d8b46a,0 0 35px #d8b46a88;padding:5px 13px;margin-top:6px;border-top:1px solid #d8b46a88;border-bottom:1px solid #d8b46a88;animation:gmSoftPulse 3s ease-in-out infinite}
@@ -74,9 +72,9 @@ button:disabled{opacity:.5;cursor:wait;transform:none}
 .card-preview-panel{width:min(100%,520px);max-height:92dvh;overflow:auto;padding:14px;border:1px solid #d8b46a88;border-radius:18px;background:linear-gradient(145deg,#192b26,#080d0c);box-shadow:0 20px 70px #000b;text-align:center}
 .card-preview img{display:block;width:100%;height:auto;max-height:62dvh;object-fit:contain;border-radius:10px;background:#080d0c;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
 .card-preview p{color:#f0d49a;font-size:12px;line-height:1.9;margin:12px 4px}
-.card-preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card-preview-actions{display:grid;grid-template-columns:1fr;gap:9px}
 .card-preview-actions button,.card-preview-actions a{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:10px;border-radius:10px;text-decoration:none;font:700 12px Alexandria,sans-serif}
-.card-preview-close{grid-column:1/-1;background:transparent;color:#e5bd68;border:1px solid #8d7545}
+.card-preview-close{background:transparent;color:#e5bd68;border:1px solid #8d7545}
 #assignmentStatus{margin:13px 0 0;color:#d7c18f;font-size:11px;line-height:1.8}
 #message{font-size:20px;line-height:2;min-height:110px;display:grid;place-items:center;color:#fff2cf;white-space:pre-wrap}
 .hidden{display:none!important}
@@ -100,8 +98,6 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
 @keyframes readyIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:420px){body{padding:18px 12px}.market-shell{height:300px}.chart-box{top:34%;height:45%}.card{padding:22px 15px}.brand-mark{top:14%}.choices{gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* VIP ticket reveal: a gold market-break moment */
 .invite-ticket{margin-top:24px;padding:18px 16px 15px;border:1px solid #e4c47f;border-radius:18px;background:radial-gradient(ellipse at 50% 5%,#d8b46a35,transparent 58%),linear-gradient(145deg,#241c10 0%,#111914 52%,#090e0c 100%);box-shadow:0 0 0 1px #d8b46a22,inset 0 1px #fff3,0 15px 38px #0009;transform-origin:50% 0;animation:ticketReveal .95s cubic-bezier(.16,.85,.25,1) both;overflow:hidden}
 @keyframes ticketReveal{0%{opacity:0;transform:translateY(24px) scale(.94);filter:brightness(1.8)}65%{opacity:1;transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:none;filter:none}}
 .ticket-topline,.ticket-foot{display:flex;justify-content:space-between;gap:8px;color:#c9a765;font:700 9px Orbitron,sans-serif;letter-spacing:1.2px;direction:ltr}
@@ -121,8 +117,6 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
 .market-shell.breaking{animation:marketBreakGlow .9s ease-out}
 @keyframes marketBreakGlow{0%{filter:brightness(1)}35%{filter:brightness(1.65)}100%{filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){.invite-ticket,.market-shell.breaking,.event-invite{animation:none!important}}
-
-/* The VIP ticket replaces the chart after its cinematic breakout. */
 .market-shell.ticket-mode{height:auto;min-height:0;padding:14px;overflow:hidden;border-color:#e4c47f;box-shadow:0 0 0 1px #d8b46a33,0 18px 65px #000b,inset 0 0 45px #d8b46a18;animation:chartDetonate .9s ease-out both}
 .market-shell.ticket-mode .market-top,.market-shell.ticket-mode .brand-mark,.market-shell.ticket-mode .chart-box,.market-shell.ticket-mode .countdown,.market-shell.ticket-mode .market-caption{display:none!important}
 .market-shell.ticket-mode .gold-dust{z-index:1;opacity:.9}
@@ -132,8 +126,6 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
 @keyframes ticketExplosion{0%{opacity:0;background:radial-gradient(circle at 50% 50%,#fff 0%,#f0d49a 5%,#d8b46a66 18%,transparent 42%)}18%{opacity:1}55%{opacity:.8;background:radial-gradient(circle at 50% 50%,#fff 0%,#f0d49a 2%,#d8b46a55 30%,transparent 72%)}100%{opacity:0}}
 @keyframes ticketFromChart{0%{opacity:0;transform:translateY(38px) scale(.72) rotateX(18deg);filter:blur(8px) brightness(2.4)}38%{opacity:1;filter:blur(1px) brightness(1.6)}72%{transform:translateY(-5px) scale(1.015) rotateX(0);filter:none}100%{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.market-shell.ticket-mode,.market-shell.ticket-mode .invite-ticket,.market-shell.ticket-mode .break-flash{animation:none!important}}
-
-
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -143,15 +135,11 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
   <h1>GAME MAKERS <span>2027</span></h1>
   <div class="gm-go-signature" aria-label="GM-GO Groupe 2"><strong>GM-GO</strong><span>GROUPE 2</span></div>
   <p class="subtitle">لا تنتظر الفرصة... كن أنت من يصنعها.</p>
-
   <div class="market-shell" id="marketScene" aria-hidden="true">
     <div class="market-top"><span class="live"><i class="dot"></i> MARKET SIMULATION</span><span id="marketState">WAITING FOR YOUR MOVE</span></div>
     <div class="gold-dust" id="goldDust"></div>
     <div class="brand-mark"><strong>GAME MAKERS</strong><span>2027</span></div>
-    <div class="chart-box">
-      <div class="chart-head"><span>PRICE ACTION</span><span>JAPANESE CANDLESTICKS</span><span>VOL.</span></div>
-      <canvas id="chart"></canvas>
-    </div>
+    <div class="chart-box"><div class="chart-head"><span>PRICE ACTION</span><span>JAPANESE CANDLESTICKS</span><span>VOL.</span></div><canvas id="chart"></canvas></div>
     <div class="countdown" id="countdown"><b id="countDigit">3</b></div>
     <div class="break-flash"></div>
     <div class="market-caption">MARKET · MINDSET · FUTURE</div>
@@ -166,56 +154,46 @@ footer{color:#7e9188;font:8px Orbitron;margin-top:20px;letter-spacing:3px;direct
       <div class="ticket-foot">YOUR NEXT MOVE STARTS HERE</div>
     </div>
   </div>
-
   <section class="card" aria-live="polite">
     <div id="welcomeStage">
       <div class="label">✦ رحلتك نحو 2027 تبدأ الآن ✦</div>
       <p class="hint">سنة جديدة، عقلية أقوى، وفرص جديدة.<br>هل أنت مستعد لاكتشاف رسالتك؟</p>
       <button class="primary" onclick="startExperience()">ابدأ التجربة الآن</button>
     </div>
-
     <div id="choiceStage" class="hidden">
       <div class="label">✦ اختر اتجاهك ✦</div>
       <p class="hint">أمامك خياران... اختر واحداً واكتشف رسالتك.</p>
-      <div class="choices">
-        <button class="buy" onclick="revealMessage('BUY')">▲ BUY</button>
-        <button class="sell" onclick="revealMessage('SELL')">▼ SELL</button>
-      </div>
+      <div class="choices"><button class="buy" onclick="revealMessage('BUY')">▲ BUY</button><button class="sell" onclick="revealMessage('SELL')">▼ SELL</button></div>
       <p id="assignmentStatus" role="status" aria-live="polite"></p>
     </div>
-
     <div id="revealStage" class="hidden">
       <div class="label">✦ حُسم اتجاهك ✦</div>
       <p class="hint" id="revealHint">السوق تحرّك... رسالتك أصبحت جاهزة.</p>
       <button class="reveal-btn" id="revealButton" onclick="showAssignedMessage()">اكشف رسالتك</button>
       <p id="revealStatus" class="hint"></p>
     </div>
-
     <div id="messageStage" class="hidden">
       <div class="label">✦ رسالتك الخاصة لعام 2027 ✦</div>
       <div id="message"></div>
-      <button class="share" onclick="shareMessage()">شارك بطاقة رسالتك كصورة</button>
-      <button class="copy" onclick="downloadMessageCard()">تحميل صورة رسالتي</button>
       <button class="secondary" onclick="copyMessage()">نسخ نص الرسالة</button>
       <button class="secondary" onclick="restartExperience()">إعادة التجربة</button>
     </div>
   </section>
-
   <p class="note">التداول يحتاج إلى العلم والصبر وإدارة المخاطر.<br>الاختيار هنا تفاعلي وترفيهي وليس توصية تداول.</p>
   <footer>GAME MAKERS · WELCOME 2027</footer>
 </main>
 <div class="card-preview" id="cardPreview" role="dialog" aria-modal="true" aria-label="بطاقة رسالتك">
   <div class="card-preview-panel">
     <img id="cardPreviewImage" alt="بطاقة رسالتك في GAME MAKERS 2027">
-    <p>اضغط «مشاركة الصورة» لإرسال البطاقة عبر التطبيقات. إذا لم تظهر المشاركة، استخدم «حفظ الصورة» أو اضغط مطولاً على البطاقة.</p>
+    <p>
+      <strong>✨ رسالتك أصبحت جاهزة!</strong><br>
+      احتفظ برسالتك وشاركها مع الآخرين بأخذ لقطة شاشة لهذه البطاقة 📸
+    </p>
     <div class="card-preview-actions">
-      <a id="cardOpenImage" class="primary" href="#" download="game-makers-2027-message.png" onclick="downloadCurrentCard(); return false;">حفظ الصورة</a>
-      <button id="cardNativeShare" class="share" type="button" onclick="sharePreviewImage()">مشاركة الصورة</button>
       <button class="card-preview-close" type="button" onclick="closeCardPreview()">إغلاق</button>
     </div>
   </div>
 </div>
-
 <script>
 const ASSIGNMENT_API = "https://eqjdhxexiefpzgxeljbi.supabase.co/functions/v1/gm-assign-message";
 const telegramApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -227,9 +205,7 @@ let animationFrame = 0;
 let animationStartedAt = 0;
 let candleData = [];
 let localPreviewMode = false;
-
 if (telegramApp) { telegramApp.ready(); telegramApp.expand(); }
-
 function showStage(stage) {
   document.getElementById("welcomeStage").classList.toggle("hidden", stage !== "welcome");
   document.getElementById("choiceStage").classList.toggle("hidden", stage !== "choice");
@@ -237,11 +213,9 @@ function showStage(stage) {
   document.getElementById("messageStage").classList.toggle("hidden", stage !== "message");
 }
 function startExperience() { showStage("choice"); }
-
 const canvas = document.getElementById("chart");
 const ctx = canvas.getContext("2d");
 const marketScene = document.getElementById("marketScene");
-
 function resizeChart() {
   const rect = canvas.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -257,12 +231,7 @@ function seedCandles() {
   for (let i = 0; i < 38; i++) {
     const open = price;
     const close = open + (Math.random() - .49) * 13;
-    candleData.push({
-      open, close,
-      high: Math.max(open, close) + 3 + Math.random() * 9,
-      low: Math.min(open, close) - 3 - Math.random() * 9,
-      volume: 18 + Math.random() * 82
-    });
+    candleData.push({open, close, high: Math.max(open, close) + 3 + Math.random() * 9, low: Math.min(open, close) - 3 - Math.random() * 9, volume: 18 + Math.random() * 82});
     price = close;
   }
 }
@@ -270,25 +239,19 @@ function drawChart(now = performance.now()) {
   const width = canvas.clientWidth, height = canvas.clientHeight;
   if (!width || !height) return;
   ctx.clearRect(0, 0, width, height);
-
   const isMoving = chartMode === "buy" || chartMode === "sell";
   const progress = isMoving ? Math.min(1, Math.max(0, (now - animationStartedAt) / 2200)) : 0;
   const bullish = chartMode === "buy";
   const data = candleData.map((c, i) => {
     const item = {...c};
-    // Reveal the final impulse progressively instead of sliding the whole chart.
     if (isMoving && i >= candleData.length - 12) {
       const k = (i - (candleData.length - 12)) / 11;
       const reveal = Math.max(0, Math.min(1, (progress - k * .52) / .48));
       const impulse = (bullish ? 1 : -1) * reveal * (7 + k * 23);
-      item.open += impulse * .42;
-      item.close += impulse;
-      item.high += impulse + (bullish ? reveal * 3 : 0);
-      item.low += impulse - (!bullish ? reveal * 3 : 0);
+      item.open += impulse * .42; item.close += impulse; item.high += impulse + (bullish ? reveal * 3 : 0); item.low += impulse - (!bullish ? reveal * 3 : 0);
     }
     return item;
   });
-
   const plotBottom = height - Math.max(18, height * .19);
   const plotHeight = plotBottom - 5;
   const values = data.flatMap(c => [c.high, c.low]);
@@ -296,252 +259,115 @@ function drawChart(now = performance.now()) {
   const y = value => plotBottom - ((value - min) / (max - min || 1)) * plotHeight;
   const step = width / data.length;
   const bodyWidth = Math.max(3, Math.min(9, step * .58));
-
-  // Subtle professional price grid.
-  ctx.save();
-  ctx.strokeStyle = "rgba(216,180,106,.13)";
-  ctx.lineWidth = 1;
-  for (let n = 0; n <= 4; n++) {
-    const gy = 5 + plotHeight * n / 4;
-    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(width, gy); ctx.stroke();
-  }
+  ctx.save(); ctx.strokeStyle = "rgba(216,180,106,.13)"; ctx.lineWidth = 1;
+  for (let n = 0; n <= 4; n++) { const gy = 5 + plotHeight * n / 4; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(width, gy); ctx.stroke(); }
   ctx.setLineDash([2, 5]);
-  for (let n = 1; n <= 5; n++) {
-    const gx = width * n / 6;
-    ctx.beginPath(); ctx.moveTo(gx, 4); ctx.lineTo(gx, plotBottom); ctx.stroke();
-  }
+  for (let n = 1; n <= 5; n++) { const gx = width * n / 6; ctx.beginPath(); ctx.moveTo(gx, 4); ctx.lineTo(gx, plotBottom); ctx.stroke(); }
   ctx.restore();
-
-  // Volume histogram, aligned with each candle.
   const maxVol = Math.max(...data.map(c => c.volume || 1));
   data.forEach((c, i) => {
-    const x = i * step + step / 2;
-    const barH = 3 + ((c.volume || 1) / maxVol) * Math.max(9, height * .13);
-    const up = c.close >= c.open;
-    ctx.globalAlpha = .32;
-    ctx.fillStyle = up ? "#19c58b" : "#df7567";
-    ctx.fillRect(x - bodyWidth / 2, height - barH, bodyWidth, barH);
+    const x = i * step + step / 2, barH = 3 + ((c.volume || 1) / maxVol) * Math.max(9, height * .13), up = c.close >= c.open;
+    ctx.globalAlpha = .32; ctx.fillStyle = up ? "#19c58b" : "#df7567"; ctx.fillRect(x - bodyWidth / 2, height - barH, bodyWidth, barH);
   });
   ctx.globalAlpha = 1;
-
-  // Japanese candles: fine wicks, solid bodies, restrained glow.
   data.forEach((c, i) => {
-    const x = i * step + step / 2;
-    const up = c.close >= c.open;
-    const color = up ? "#20d49a" : "#e47b70";
-    const top = y(Math.max(c.open, c.close));
-    const bottom = y(Math.min(c.open, c.close));
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = Math.max(1, step * .10);
-    ctx.beginPath(); ctx.moveTo(x, y(c.high)); ctx.lineTo(x, y(c.low)); ctx.stroke();
+    const x = i * step + step / 2, up = c.close >= c.open, color = up ? "#20d49a" : "#e47b70";
+    const top = y(Math.max(c.open, c.close)), bottom = y(Math.min(c.open, c.close));
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(1, step * .10); ctx.beginPath(); ctx.moveTo(x, y(c.high)); ctx.lineTo(x, y(c.low)); ctx.stroke();
     const impulseIndex = (i - (data.length - 12)) / 11;
-    const candleReveal = isMoving && i >= data.length - 12
-      ? Math.max(0, Math.min(1, (progress - impulseIndex * .52) / .48)) : 0;
+    const candleReveal = isMoving && i >= data.length - 12 ? Math.max(0, Math.min(1, (progress - impulseIndex * .52) / .48)) : 0;
     const glow = candleReveal * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now / 75 + i)));
-    // Bloom halo around the impulse candles, then a crisp luminous candle body.
     if (glow > 0) {
-      ctx.save();
-      ctx.globalAlpha = .22 + glow * .42;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = bodyWidth + 5 + glow * 5;
-      ctx.lineCap = "round";
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 17 + glow * 25;
-      ctx.beginPath(); ctx.moveTo(x, y(c.high) - 2); ctx.lineTo(x, y(c.low) + 2); ctx.stroke();
-      ctx.restore();
+      ctx.save(); ctx.globalAlpha = .22 + glow * .42; ctx.strokeStyle = color; ctx.lineWidth = bodyWidth + 5 + glow * 5; ctx.lineCap = "round"; ctx.shadowColor = color; ctx.shadowBlur = 17 + glow * 25;
+      ctx.beginPath(); ctx.moveTo(x, y(c.high) - 2); ctx.lineTo(x, y(c.low) + 2); ctx.stroke(); ctx.restore();
     }
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 3 + glow * 24;
+    ctx.shadowColor = color; ctx.shadowBlur = 3 + glow * 24;
     const bodyGradient = ctx.createLinearGradient(x - bodyWidth / 2, top, x + bodyWidth / 2, bottom);
-    bodyGradient.addColorStop(0, glow > .15 ? "#ffffff" : color);
-    bodyGradient.addColorStop(.24, color);
-    bodyGradient.addColorStop(1, color);
-    ctx.fillStyle = bodyGradient;
-    ctx.fillRect(x - bodyWidth / 2, top, bodyWidth, Math.max(2, bottom - top));
-    if (glow > .35) {
-      ctx.globalAlpha = glow * .8;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x - bodyWidth * .12, top + 1, Math.max(1, bodyWidth * .24), Math.max(1, bottom - top - 2));
-    }
+    bodyGradient.addColorStop(0, glow > .15 ? "#ffffff" : color); bodyGradient.addColorStop(.24, color); bodyGradient.addColorStop(1, color);
+    ctx.fillStyle = bodyGradient; ctx.fillRect(x - bodyWidth / 2, top, bodyWidth, Math.max(2, bottom - top));
+    if (glow > .35) { ctx.globalAlpha = glow * .8; ctx.fillStyle = "#ffffff"; ctx.fillRect(x - bodyWidth * .12, top + 1, Math.max(1, bodyWidth * .24), Math.max(1, bottom - top - 2)); }
     ctx.restore();
   });
-
-  // Breakout trajectory appears only during the final part of the move.
   if (isMoving && progress > .38) {
-    const p = Math.min(1, (progress - .38) / .62);
-    const startX = width * .72, endX = width * .97;
-    const startY = plotBottom * .63;
-    const endY = bullish ? plotBottom * .12 : plotBottom * .88;
-    ctx.save();
-    ctx.globalAlpha = p;
-    ctx.strokeStyle = bullish ? "#20e5a0" : "#f08073";
-    ctx.lineWidth = 3.2 + p * 1.8;
-    ctx.lineCap = "round";
-    ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 18 + p * 24;
-    ctx.beginPath(); ctx.moveTo(startX, startY);
-    ctx.lineTo(startX + (endX - startX) * p, startY + (endY - startY) * p);
-    ctx.stroke();
-    ctx.restore();
+    const p = Math.min(1, (progress - .38) / .62), startX = width * .72, endX = width * .97, startY = plotBottom * .63, endY = bullish ? plotBottom * .12 : plotBottom * .88;
+    ctx.save(); ctx.globalAlpha = p; ctx.strokeStyle = bullish ? "#20e5a0" : "#f08073"; ctx.lineWidth = 3.2 + p * 1.8; ctx.lineCap = "round"; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 18 + p * 24;
+    ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(startX + (endX - startX) * p, startY + (endY - startY) * p); ctx.stroke(); ctx.restore();
   }
-
   if (isMoving && progress < 1) animationFrame = requestAnimationFrame(drawChart);
   else if (isMoving && progress >= 1) marketScene.classList.remove("breaking");
   else if (chartMode === "idle") animationFrame = requestAnimationFrame(drawChart);
 }
 function updateLiveCandles() {
   if (chartMode !== "idle") return;
-  const last = candleData[candleData.length - 1];
-  const open = last.close;
-  const close = open + (Math.random() - .49) * 8;
-  candleData.push({
-    open, close,
-    high: Math.max(open, close) + 2 + Math.random() * 7,
-    low: Math.min(open, close) - 2 - Math.random() * 7,
-    volume: 18 + Math.random() * 82
-  });
+  const last = candleData[candleData.length - 1], open = last.close, close = open + (Math.random() - .49) * 8;
+  candleData.push({open, close, high: Math.max(open, close) + 2 + Math.random() * 7, low: Math.min(open, close) - 2 - Math.random() * 7, volume: 18 + Math.random() * 82});
   if (candleData.length > 38) candleData.shift();
 }
 function animateMarket(choice) {
-  selectedChoice = choice;
-  chartMode = "countdown";
-  cancelAnimationFrame(animationFrame);
-  marketScene.classList.remove("buy", "sell", "breaking");
-  marketScene.classList.add(choice.toLowerCase());
+  selectedChoice = choice; chartMode = "countdown"; cancelAnimationFrame(animationFrame); marketScene.classList.remove("buy", "sell", "breaking"); marketScene.classList.add(choice.toLowerCase());
   document.getElementById("marketState").textContent = choice === "BUY" ? "BULLISH BREAKOUT" : "BEARISH BREAKDOWN";
-  const countdown = document.getElementById("countdown");
-  const digit = document.getElementById("countDigit");
+  const countdown = document.getElementById("countdown"), digit = document.getElementById("countDigit");
   let number = 3;
   function pulse() {
-    digit.textContent = number > 0 ? number : "GO";
-    countdown.classList.remove("pop");
-    void countdown.offsetWidth;
-    countdown.classList.add("pop");
-    if (number > 0) {
-      number--;
-      window.setTimeout(pulse, 720);
-    } else {
-      window.setTimeout(() => {
-        countdown.classList.remove("pop");
-        chartMode = choice.toLowerCase();
-        animationStartedAt = performance.now();
-        marketScene.classList.add("breaking");
-        seedDirectionalCandles(choice);
-        cancelAnimationFrame(animationFrame);
-        drawChart();
-      }, 520);
+    digit.textContent = number > 0 ? number : "GO"; countdown.classList.remove("pop"); void countdown.offsetWidth; countdown.classList.add("pop");
+    if (number > 0) { number--; window.setTimeout(pulse, 720); }
+    else {
+      window.setTimeout(() => { countdown.classList.remove("pop"); chartMode = choice.toLowerCase(); animationStartedAt = performance.now(); marketScene.classList.add("breaking"); seedDirectionalCandles(choice); cancelAnimationFrame(animationFrame); drawChart(); }, 520);
     }
   }
   pulse();
 }
 function seedDirectionalCandles(choice) {
-  const bullish = choice === "BUY";
-  let price = 50;
-  candleData = [];
+  const bullish = choice === "BUY"; let price = 50; candleData = [];
   for (let i = 0; i < 38; i++) {
-    // Calm consolidation first, then a clearly readable directional impulse.
     const phase = i < 25 ? (Math.random() - .5) * 5 : (bullish ? 1 : -1) * (1.1 + (i - 25) * .48) + (Math.random() - .5) * 5;
-    const open = price;
-    const close = open + phase;
-    const wick = 2 + Math.random() * (i > 29 ? 7 : 4);
-    candleData.push({
-      open, close,
-      high: Math.max(open, close) + wick * (.55 + Math.random() * .7),
-      low: Math.min(open, close) - wick * (.55 + Math.random() * .7),
-      volume: 22 + Math.random() * 55 + (i > 29 ? 25 + Math.random() * 65 : 0)
-    });
+    const open = price, close = open + phase, wick = 2 + Math.random() * (i > 29 ? 7 : 4);
+    candleData.push({open, close, high: Math.max(open, close) + wick * (.55 + Math.random() * .7), low: Math.min(open, close) - wick * (.55 + Math.random() * .7), volume: 22 + Math.random() * 55 + (i > 29 ? 25 + Math.random() * 65 : 0)});
     price = close;
   }
 }
 function showAssignedMessage() {
   if (!myMessage) {
-    document.getElementById("revealStatus").textContent = localPreviewMode
-      ? "المعاينة تعمل بنجاح. افتح التجربة من داخل بوت تيليجرام لاستلام رسالتك الحقيقية."
-      : "رسالتك لم تصل بعد. حاول مرة أخرى.";
+    document.getElementById("revealStatus").textContent = localPreviewMode ? "المعاينة تعمل بنجاح. افتح التجربة من داخل بوت تيليجرام لاستلام رسالتك الحقيقية." : "رسالتك لم تصل بعد. حاول مرة أخرى.";
     return;
   }
-  document.getElementById("message").textContent = myMessage;
-  showStage("message");
-  const scene = document.getElementById("marketScene");
-  const ticket = document.getElementById("eventInvite");
+  document.getElementById("message").textContent = myMessage; showStage("message");
+  const scene = document.getElementById("marketScene"), ticket = document.getElementById("eventInvite");
   if (scene && ticket) {
-    ticket.classList.remove("hidden");
-    scene.classList.add("ticket-mode", "breaking");
-    ticket.style.animation = "none";
-    void ticket.offsetWidth;
-    ticket.style.animation = "ticketFromChart 1.15s cubic-bezier(.12,.82,.18,1) both";
+    ticket.classList.remove("hidden"); scene.classList.add("ticket-mode", "breaking"); ticket.style.animation = "none"; void ticket.offsetWidth; ticket.style.animation = "ticketFromChart 1.15s cubic-bezier(.12,.82,.18,1) both";
   }
 }
 async function revealMessage(choice) {
   if (isAssigning) return;
-  const status = document.getElementById("assignmentStatus");
-  const buttons = document.querySelectorAll(".choices button");
-  const initData = telegramApp && telegramApp.initData;
-
-  // شغّل المؤثرات دائماً، حتى عند فتح ملف المعاينة خارج تيليجرام.
+  const status = document.getElementById("assignmentStatus"), buttons = document.querySelectorAll(".choices button"), initData = telegramApp && telegramApp.initData;
   animateMarket(choice);
   if (!initData) {
-    localPreviewMode = true;
-    isAssigning = true;
-    buttons.forEach(button => button.disabled = true);
-    status.textContent = "حركة السوق بدأت...";
+    localPreviewMode = true; isAssigning = true; buttons.forEach(button => button.disabled = true); status.textContent = "حركة السوق بدأت...";
     window.setTimeout(() => {
-      document.getElementById("revealHint").textContent = choice === "BUY"
-        ? "اختراق صاعد! اكتملت حركة السوق التجريبية." : "كسر هابط! اكتملت حركة السوق التجريبية.";
-      document.getElementById("revealButton").classList.add("result-ready");
-      showStage("reveal");
-      isAssigning = false;
+      document.getElementById("revealHint").textContent = choice === "BUY" ? "اختراق صاعد! اكتملت حركة السوق التجريبية." : "كسر هابط! اكتملت حركة السوق التجريبية.";
+      document.getElementById("revealButton").classList.add("result-ready"); showStage("reveal"); isAssigning = false;
     }, 4650);
     return;
   }
-
-  isAssigning = true;
-  buttons.forEach(button => button.disabled = true);
-  status.textContent = "لحظة... نجهّز رسالتك الخاصة لعام 2027.";
-
+  isAssigning = true; buttons.forEach(button => button.disabled = true); status.textContent = "لحظة... نجهّز رسالتك الخاصة لعام 2027.";
   try {
-    const response = await fetch(ASSIGNMENT_API, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({initData, choice})
-    });
+    const response = await fetch(ASSIGNMENT_API, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({initData, choice})});
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || data.message || `خطأ في الخادم (${response.status})`);
     myMessage = data.message || data.assigned_message || "";
     if (!myMessage) throw new Error("لم تصل الرسالة من الخادم. تحقق من صيغة الرد.");
-
-    status.textContent = "";
-    // لا نظهر زر كشف الرسالة قبل انتهاء العد التنازلي وحركة الاختراق.
-    await new Promise(resolve => window.setTimeout(resolve, 4650));
-    document.getElementById("revealHint").textContent =
-      choice === "BUY" ? "اختراق صاعد! أصبح الطريق مفتوحاً لرسالتك." : "كسر هابط! اكتمل مسار اختيارك، ورسالتك جاهزة.";
-    const revealButton = document.getElementById("revealButton");
-    revealButton.classList.remove("result-ready");
-    void revealButton.offsetWidth;
-    revealButton.classList.add("result-ready");
-    showStage("reveal");
+    status.textContent = ""; await new Promise(resolve => window.setTimeout(resolve, 4650));
+    document.getElementById("revealHint").textContent = choice === "BUY" ? "اختراق صاعد! أصبح الطريق مفتوحاً لرسالتك." : "كسر هابط! اكتمل مسار اختيارك، ورسالتك جاهزة.";
+    const revealButton = document.getElementById("revealButton"); revealButton.classList.remove("result-ready"); void revealButton.offsetWidth; revealButton.classList.add("result-ready"); showStage("reveal");
   } catch (error) {
-    status.textContent = error.message || "تعذّر الاتصال. حاول مجدداً.";
-    buttons.forEach(button => button.disabled = false);
-    isAssigning = false;
-    return;
+    status.textContent = error.message || "تعذّر الاتصال. حاول مجدداً."; buttons.forEach(button => button.disabled = false); isAssigning = false; return;
   }
   isAssigning = false;
 }
 function restartExperience() {
-  localPreviewMode = false;
-  myMessage = "";
-  selectedChoice = "";
-  chartMode = "idle";
-  cancelAnimationFrame(animationFrame);
-  marketScene.className = "market-shell";
-  const ticket = document.getElementById("eventInvite");
-  if (ticket) { ticket.classList.add("hidden"); ticket.style.animation = ""; }
-  document.getElementById("marketState").textContent = "WAITING FOR YOUR MOVE";
-  document.getElementById("countdown").classList.remove("pop");
-  seedCandles();
-  drawChart();
-  showStage("welcome");
+  localPreviewMode = false; myMessage = ""; selectedChoice = ""; chartMode = "idle"; cancelAnimationFrame(animationFrame); marketScene.className = "market-shell";
+  const ticket = document.getElementById("eventInvite"); if (ticket) { ticket.classList.add("hidden"); ticket.style.animation = ""; }
+  document.getElementById("marketState").textContent = "WAITING FOR YOUR MOVE"; document.getElementById("countdown").classList.remove("pop"); seedCandles(); drawChart(); showStage("welcome");
 }
 async function copyMessage() {
   if (!myMessage) return;
@@ -550,24 +376,13 @@ async function copyMessage() {
   catch (error) { alert(text); }
 }
 function roundedRect(ctx, x, y, width, height, radius) {
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.arcTo(x + width, y, x + width, y + height, radius);
-  ctx.arcTo(x + width, y + height, x, y + height, radius);
-  ctx.arcTo(x, y + height, x, y, radius);
-  ctx.arcTo(x, y, x + width, y, radius);
-  ctx.closePath();
+  ctx.beginPath(); ctx.moveTo(x + radius, y); ctx.arcTo(x + width, y, x + width, y + height, radius); ctx.arcTo(x + width, y + height, x, y + height, radius); ctx.arcTo(x, y + height, x, y, radius); ctx.arcTo(x, y, x + width, y, radius); ctx.closePath();
 }
 function wrapArabicText(ctx, text, maxWidth) {
-  const words = String(text).split(/\s+/);
-  const lines = [];
-  let line = "";
+  const words = String(text).split(/\s+/), lines = []; let line = "";
   for (const word of words) {
     const test = line ? line + " " + word : word;
-    if (ctx.measureText(test).width > maxWidth && line) {
-      lines.push(line);
-      line = word;
-    } else line = test;
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; } else line = test;
   }
   if (line) lines.push(line);
   return lines;
@@ -575,66 +390,33 @@ function wrapArabicText(ctx, text, maxWidth) {
 async function createMessageCardBlob() {
   if (!myMessage) throw new Error("لا توجد رسالة لإنشاء البطاقة.");
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
-  const canvas = document.createElement("canvas");
-  canvas.width = 1080;
-  canvas.height = 1350;
-  const c = canvas.getContext("2d");
-  const bg = c.createLinearGradient(0, 0, 1080, 1350);
-  bg.addColorStop(0, "#17251f"); bg.addColorStop(.52, "#080d0c"); bg.addColorStop(1, "#101a16");
-  c.fillStyle = bg; c.fillRect(0, 0, 1080, 1350);
-  const glow = c.createRadialGradient(540, 440, 40, 540, 440, 650);
-  glow.addColorStop(0, "rgba(216,180,106,.18)"); glow.addColorStop(1, "rgba(216,180,106,0)");
-  c.fillStyle = glow; c.fillRect(0, 0, 1080, 1350);
-  c.strokeStyle = "#b9944e"; c.lineWidth = 3;
-  roundedRect(c, 48, 48, 984, 1254, 34); c.stroke();
-  c.strokeStyle = "rgba(240,212,154,.35)"; c.lineWidth = 1.5;
-  roundedRect(c, 68, 68, 944, 1214, 25); c.stroke();
-  c.textAlign = "center"; c.direction = "ltr";
-  c.fillStyle = "#d8b46a"; c.font = "600 27px Orbitron, Arial";
-  c.fillText("GAME MAKERS 2027", 540, 170);
-  c.shadowColor = "rgba(216,180,106,.5)"; c.shadowBlur = 22;
-  c.fillStyle = "#f0d49a"; c.font = "900 64px Orbitron, Arial";
-  c.fillText("GM-GO", 540, 290); c.shadowBlur = 0;
-  c.fillStyle = "#ffe8b0"; c.font = "800 34px Orbitron, Arial";
-  c.fillText("GROUPE 2", 540, 350);
-  c.strokeStyle = "#b9944e"; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(260, 395); c.lineTo(820, 395); c.stroke();
-  c.direction = "rtl"; c.fillStyle = "#d8b46a"; c.font = "700 34px Alexandria, Tahoma, Arial";
-  c.fillText("رسالتك الخاصة لعام 2027", 540, 505);
-  const messageFont = "600 43px Alexandria, Tahoma, Arial";
-  c.font = messageFont;
-  const lines = wrapArabicText(c, myMessage, 820);
-  const lineHeight = 75;
-  const maxLines = 7;
-  const visibleLines = lines.slice(0, maxLines);
-  let startY = 675 - ((visibleLines.length - 1) * lineHeight) / 2;
-  c.fillStyle = "#fff2cf";
+  const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1350;
+  const c = canvas.getContext("2d"), bg = c.createLinearGradient(0, 0, 1080, 1350);
+  bg.addColorStop(0, "#17251f"); bg.addColorStop(.52, "#080d0c"); bg.addColorStop(1, "#101a16"); c.fillStyle = bg; c.fillRect(0, 0, 1080, 1350);
+  const glow = c.createRadialGradient(540, 440, 40, 540, 440, 650); glow.addColorStop(0, "rgba(216,180,106,.18)"); glow.addColorStop(1, "rgba(216,180,106,0)"); c.fillStyle = glow; c.fillRect(0, 0, 1080, 1350);
+  c.strokeStyle = "#b9944e"; c.lineWidth = 3; roundedRect(c, 48, 48, 984, 1254, 34); c.stroke();
+  c.strokeStyle = "rgba(240,212,154,.35)"; c.lineWidth = 1.5; roundedRect(c, 68, 68, 944, 1214, 25); c.stroke();
+  c.textAlign = "center"; c.direction = "ltr"; c.fillStyle = "#d8b46a"; c.font = "600 27px Orbitron, Arial"; c.fillText("GAME MAKERS 2027", 540, 170);
+  c.shadowColor = "rgba(216,180,106,.5)"; c.shadowBlur = 22; c.fillStyle = "#f0d49a"; c.font = "900 64px Orbitron, Arial"; c.fillText("GM-GO", 540, 290); c.shadowBlur = 0;
+  c.fillStyle = "#ffe8b0"; c.font = "800 34px Orbitron, Arial"; c.fillText("GROUPE 2", 540, 350);
+  c.strokeStyle = "#b9944e"; c.lineWidth = 2; c.beginPath(); c.moveTo(260, 395); c.lineTo(820, 395); c.stroke();
+  c.direction = "rtl"; c.fillStyle = "#d8b46a"; c.font = "700 34px Alexandria, Tahoma, Arial"; c.fillText("رسالتك الخاصة لعام 2027", 540, 505);
+  const messageFont = "600 43px Alexandria, Tahoma, Arial"; c.font = messageFont;
+  const lines = wrapArabicText(c, myMessage, 820), lineHeight = 75, maxLines = 7, visibleLines = lines.slice(0, maxLines);
+  let startY = 675 - ((visibleLines.length - 1) * lineHeight) / 2; c.fillStyle = "#fff2cf";
   visibleLines.forEach((line, i) => c.fillText(line, 540, startY + i * lineHeight));
-  if (lines.length > maxLines) {
-    c.font = "28px Alexandria, Tahoma, Arial";
-    c.fillStyle = "#d8b46a";
-    c.fillText("…", 540, startY + maxLines * lineHeight);
-  }
-  c.direction = "ltr";
-  const isBuy = selectedChoice === "BUY";
-  c.fillStyle = isBuy ? "#42dca7" : "#ed8275";
-  c.font = "900 35px Orbitron, Arial";
-  c.fillText(isBuy ? "▲ BUY" : "▼ SELL", 540, 1050);
-  c.fillStyle = "#b99a64"; c.font = "500 22px Orbitron, Arial";
-  c.fillText("MARKET · MINDSET · FUTURE", 540, 1170);
-  c.fillStyle = "#d8b46a"; c.font = "600 23px Orbitron, Arial";
-  c.fillText("WELCOME TO 2027", 540, 1230);
+  if (lines.length > maxLines) { c.font = "28px Alexandria, Tahoma, Arial"; c.fillStyle = "#d8b46a"; c.fillText("…", 540, startY + maxLines * lineHeight); }
+  c.direction = "ltr"; const isBuy = selectedChoice === "BUY"; c.fillStyle = isBuy ? "#42dca7" : "#ed8275"; c.font = "900 35px Orbitron, Arial"; c.fillText(isBuy ? "▲ BUY" : "▼ SELL", 540, 1050);
+  c.fillStyle = "#b99a64"; c.font = "500 22px Orbitron, Arial"; c.fillText("MARKET · MINDSET · FUTURE", 540, 1170);
+  c.fillStyle = "#d8b46a"; c.font = "600 23px Orbitron, Arial"; c.fillText("WELCOME TO 2027", 540, 1230);
   return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("تعذّر إنشاء صورة الرسالة.")), "image/png"));
 }
 let currentCardBlob = null;
 let currentCardUrl = null;
-
 function showCardPreview(blob) {
   if (currentCardUrl) URL.revokeObjectURL(currentCardUrl);
-  currentCardBlob = blob;
-  currentCardUrl = URL.createObjectURL(blob);
+  currentCardBlob = blob; currentCardUrl = URL.createObjectURL(blob);
   document.getElementById("cardPreviewImage").src = currentCardUrl;
-  document.getElementById("cardOpenImage").href = currentCardUrl;
   document.getElementById("cardPreview").classList.add("open");
 }
 function closeCardPreview() {
@@ -642,77 +424,25 @@ function closeCardPreview() {
 }
 async function downloadMessageCard() {
   if (!myMessage) { alert("اكشف رسالتك أولاً."); return; }
-  try {
-    const blob = await createMessageCardBlob();
-    showCardPreview(blob);
-  } catch (error) {
-    alert(error.message || "تعذّر تجهيز صورة الرسالة.");
-  }
-}
-async function downloadCurrentCard() {
-  if (!currentCardBlob) return;
-  if (!window.GMShare) {
-    alert("تعذّر تحميل أداة المشاركة. أعد فتح التجربة وحاول مجدداً.");
-    return;
-  }
-  try {
-    await window.GMShare.download(
-      currentCardBlob,
-      "game-makers-2027-message.jpg",
-      telegramApp && telegramApp.initData
-    );
-  } catch (error) {
-    alert(error.message || "تعذّر تنزيل صورة الرسالة.");
-  }
+  try { const blob = await createMessageCardBlob(); showCardPreview(blob); }
+  catch (error) { alert(error.message || "تعذّر تجهيز صورة الرسالة."); }
 }
 async function shareMessage() {
   if (!myMessage) { alert("اكشف رسالتك أولاً."); return; }
-  try {
-    const blob = await createMessageCardBlob();
-    showCardPreview(blob);
-  } catch (error) {
-    alert(error.message || "تعذّر تجهيز بطاقة المشاركة.");
-  }
+  try { const blob = await createMessageCardBlob(); showCardPreview(blob); }
+  catch (error) { alert(error.message || "تعذّر تجهيز بطاقة المشاركة."); }
 }
-async function sharePreviewImage() {
-  if (!currentCardBlob) return;
-  if (!window.GMShare) {
-    alert("تعذّر تحميل أداة المشاركة. أعد فتح التجربة وحاول مجدداً.");
-    return;
-  }
-  try {
-    await window.GMShare.share(
-      currentCardBlob,
-      myMessage,
-      telegramApp && telegramApp.initData
-    );
-  } catch (error) {
-    alert(error.message || "تعذّرت مشاركة بطاقة الرسالة.");
-  }
-}
-
 function createGoldDust() {
   const dust = document.getElementById("goldDust");
   for (let i = 0; i < 27; i++) {
     const particle = document.createElement("i");
-    particle.style.setProperty("--x", Math.random() * 100 + "%");
-    particle.style.setProperty("--t", 5 + Math.random() * 9 + "s");
-    particle.style.setProperty("--d", -Math.random() * 12 + "s");
-    particle.style.setProperty("--drift", (Math.random() - .5) * 75 + "px");
-    dust.appendChild(particle);
+    particle.style.setProperty("--x", Math.random() * 100 + "%"); particle.style.setProperty("--t", 5 + Math.random() * 9 + "s");
+    particle.style.setProperty("--d", -Math.random() * 12 + "s"); particle.style.setProperty("--drift", (Math.random() - .5) * 75 + "px"); dust.appendChild(particle);
   }
 }
-seedCandles();
-createGoldDust();
-new ResizeObserver(resizeChart).observe(canvas);
-resizeChart();
-window.setInterval(() => {
-  if (chartMode === "idle") {
-    updateLiveCandles();
-  }
-}, 520);
+seedCandles(); createGoldDust(); new ResizeObserver(resizeChart).observe(canvas); resizeChart();
+window.setInterval(() => { if (chartMode === "idle") updateLiveCandles(); }, 520);
 showStage("welcome");
 </script>
-<script src="./share.js?v=4" defer></script>
 </body>
 </html>
