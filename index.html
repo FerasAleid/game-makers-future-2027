@@ -337,6 +337,7 @@ function showAssignedMessage() {
     .then(blob => showCardPreview(blob))
     .catch(error => {
       console.error("تعذّر إنشاء معاينة البطاقة:", error);
+      alert("تعذّر إنشاء صورة البطاقة: " + (error && error.message ? error.message : "خطأ غير معروف"));
     });
   const scene = document.getElementById("marketScene"), ticket = document.getElementById("eventInvite");
   if (scene && ticket) {
@@ -415,15 +416,53 @@ async function createMessageCardBlob() {
   c.direction = "ltr"; const isBuy = selectedChoice === "BUY"; c.fillStyle = isBuy ? "#42dca7" : "#ed8275"; c.font = "900 35px Orbitron, Arial"; c.fillText(isBuy ? "▲ BUY" : "▼ SELL", 540, 1050);
   c.fillStyle = "#b99a64"; c.font = "500 22px Orbitron, Arial"; c.fillText("MARKET · MINDSET · FUTURE", 540, 1170);
   c.fillStyle = "#d8b46a"; c.font = "600 23px Orbitron, Arial"; c.fillText("WELCOME TO 2027", 540, 1230);
-  return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("تعذّر إنشاء صورة الرسالة.")), "image/png"));
+  // Telegram Android WebView may fail or omit the callback for canvas.toBlob().
+  // Use toDataURL as a reliable fallback and convert it into a Blob.
+  const dataUrlToBlob = () => {
+    const dataUrl = canvas.toDataURL("image/png");
+    const parts = dataUrl.split(",");
+    if (parts.length !== 2) throw new Error("تعذّر تحويل البطاقة إلى صورة.");
+    const binary = atob(parts[1]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: "image/png" });
+  };
+  if (typeof canvas.toBlob === "function") {
+    const blob = await new Promise(resolve => {
+      try { canvas.toBlob(result => resolve(result || null), "image/png"); }
+      catch (_) { resolve(null); }
+    });
+    if (blob) return blob;
+  }
+  return dataUrlToBlob();
 }
 let currentCardBlob = null;
 let currentCardUrl = null;
 function showCardPreview(blob) {
-  if (currentCardUrl) URL.revokeObjectURL(currentCardUrl);
-  currentCardBlob = blob; currentCardUrl = URL.createObjectURL(blob);
-  document.getElementById("cardPreviewImage").src = currentCardUrl;
-  document.getElementById("cardPreview").classList.add("open");
+  const preview = document.getElementById("cardPreview");
+  const image = document.getElementById("cardPreviewImage");
+  if (!preview || !image || !blob) throw new Error("تعذّر تجهيز نافذة معاينة البطاقة.");
+  if (currentCardUrl) {
+    try { URL.revokeObjectURL(currentCardUrl); } catch (_) {}
+  }
+  currentCardBlob = blob;
+  try {
+    currentCardUrl = URL.createObjectURL(blob);
+    image.src = currentCardUrl;
+  } catch (_) {
+    currentCardUrl = "";
+    const reader = new FileReader();
+    reader.onload = () => { image.src = reader.result; preview.classList.add("open"); };
+    reader.onerror = () => alert("تعذّر عرض صورة البطاقة على هذا الجهاز.");
+    reader.readAsDataURL(blob);
+    return;
+  }
+  image.onload = () => preview.classList.add("open");
+  image.onerror = () => {
+    preview.classList.remove("open");
+    alert("تم إنشاء البطاقة لكن تعذّر عرض الصورة. أعد المحاولة.");
+  };
+  if (image.complete && image.naturalWidth > 0) preview.classList.add("open");
 }
 function closeCardPreview() {
   document.getElementById("cardPreview").classList.remove("open");
