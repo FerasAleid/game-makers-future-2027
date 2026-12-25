@@ -1,13 +1,13 @@
 
-/* GAME MAKERS 2027 — Telegram-friendly local image save and share */
+/* GAME MAKERS 2027 — Android & iPhone image sharing */
 (function () {
   "use strict";
 
   const FILE_NAME = "game-makers-2027-message.png";
 
-  function makeFile(blob, fileName) {
+  function makeFile(blob) {
     if (!blob) throw new Error("لم يتم إنشاء صورة البطاقة.");
-    return new File([blob], fileName || FILE_NAME, {
+    return new File([blob], FILE_NAME, {
       type: blob.type || "image/png"
     });
   }
@@ -18,70 +18,110 @@
     else alert(message);
   }
 
-  async function download(blob, fileName) {
-    const file = makeFile(blob, fileName || FILE_NAME);
+  function getSupport(file) {
+    const ua = navigator.userAgent || "";
+    const device = /iPhone|iPad|iPod/i.test(ua)
+      ? "iPhone/iPad"
+      : /Android/i.test(ua) ? "Android" : "Other";
 
-    if (navigator.share && navigator.canShare) {
+    let fileShare = false;
+    try {
+      fileShare = !!(
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({ files: [file] })
+      );
+    } catch (_) {}
+
+    return {
+      device,
+      secure: window.isSecureContext,
+      shareApi: typeof navigator.share === "function",
+      fileShare
+    };
+  }
+
+  async function fallback(file) {
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    link.target = "_blank";
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 10 * 60 * 1000);
+
+    showMessage(
+      "لم تعمل المشاركة الأصلية. حاول فتح الصورة من التنزيلات، أو افتح التجربة في متصفح Chrome أو Safari."
+    );
+
+    return { success: false, fallback: true };
+  }
+
+  async function download(blob) {
+    const file = makeFile(blob);
+    const support = getSupport(file);
+
+    if (support.secure && support.fileShare) {
       try {
-        if (navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "GAME MAKERS 2027"
-          });
-          return { success: true, method: "native-share-sheet" };
-        }
+        await navigator.share({
+          files: [file],
+          title: "GAME MAKERS 2027"
+        });
+        return { success: true, method: "native-share" };
       } catch (error) {
         if (error && error.name === "AbortError") {
           return { success: false, cancelled: true };
         }
+
+        showMessage(
+          "فشلت المشاركة. الجهاز: " + support.device +
+          "\nالخطأ: " + (error.name || "غير معروف")
+        );
+        return await fallback(file);
       }
     }
 
-    const url = URL.createObjectURL(file);
-    const opened = window.open(url, "_blank");
-
-    if (!opened) {
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = file.name;
-      link.target = "_blank";
-      link.rel = "noopener";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    }
-
-    setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000);
-
     showMessage(
-      "إذا لم تُحفَظ الصورة تلقائياً، ستُفتح لك الصورة. اضغط عليها مطولاً ثم اختر تنزيل الصورة أو حفظها."
+      "نتيجة فحص المشاركة:" +
+      "\nالجهاز: " + support.device +
+      "\nHTTPS: " + (support.secure ? "نعم" : "لا") +
+      "\nواجهة المشاركة: " + (support.shareApi ? "متاحة" : "غير متاحة") +
+      "\nمشاركة الملفات: " + (support.fileShare ? "مدعومة" : "غير مدعومة") +
+      "\nسنحاول التنزيل بالطريقة البديلة."
     );
 
-    return { success: true, method: "image-viewer" };
+    return await fallback(file);
   }
 
   async function share(blob, messageText) {
-    const file = makeFile(blob, FILE_NAME);
+    const file = makeFile(blob);
+    const support = getSupport(file);
     const text = ((messageText || "") + "\n\nGAME MAKERS 2027").trim();
 
-    if (navigator.share) {
+    if (support.secure && support.fileShare) {
       try {
-        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "GAME MAKERS 2027",
-            text
-          });
-          return { success: true };
-        }
+        await navigator.share({
+          files: [file],
+          title: "GAME MAKERS 2027",
+          text
+        });
+        return { success: true };
       } catch (error) {
-        if (error && error.name === "AbortError") {
+        if (error.name === "AbortError") {
           return { success: false, cancelled: true };
         }
+        showMessage(
+          "تعذّرت المشاركة. الجهاز: " + support.device +
+          "\nالخطأ: " + (error.name || "غير معروف")
+        );
       }
     }
 
-    return await download(blob, FILE_NAME);
+    return await fallback(file);
   }
 
   window.GMShare = Object.freeze({ download, share });
