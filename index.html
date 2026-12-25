@@ -332,6 +332,12 @@ function showAssignedMessage() {
     return;
   }
   document.getElementById("message").textContent = myMessage; showStage("message");
+  // افتح معاينة بطاقة الرسالة تلقائياً لتكون جاهزة للقطة شاشة.
+  createMessageCardBlob()
+    .then(blob => showCardPreview(blob))
+    .catch(error => {
+      console.error("تعذّر إنشاء معاينة البطاقة:", error);
+    });
   const scene = document.getElementById("marketScene"), ticket = document.getElementById("eventInvite");
   if (scene && ticket) {
     ticket.classList.remove("hidden"); scene.classList.add("ticket-mode", "breaking"); ticket.style.animation = "none"; void ticket.offsetWidth; ticket.style.animation = "ticketFromChart 1.15s cubic-bezier(.12,.82,.18,1) both";
